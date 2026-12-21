@@ -170,7 +170,7 @@ main > section[id]{scroll-margin-top:108px}
   row-gap:clamp(20px,5vw,30px);
 }
 .hero-media{position:relative;min-width:0;overflow:hidden;background:var(--navy-2)}
-.hero-img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:560px;object-fit:cover;object-position:52% 44%;pointer-events:none}
+.hero-img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:560px;object-fit:cover;object-position:52% 44%;pointer-events:none}
 .hero-body{
   min-width:0;
   padding:0 clamp(18px,4vw,32px) clamp(30px,5vw,52px);
@@ -369,7 +369,7 @@ main > section[id]{scroll-margin-top:108px}
   .card:hover .card-open{color:var(--gold-2)}
   .card:hover .card-media img{transform:scale(1.035)}
 }
-.card-media{position:relative;display:block;aspect-ratio:800/520;overflow:hidden;background:var(--surface-2)}
+.card-media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
 .card-media img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s cubic-bezier(.22,.9,.28,1)}
 .card-media .card-photo{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-color:#0E1622}
 .card-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,20,35,.20) 0%,rgba(10,20,35,0) 34%,rgba(10,20,35,.16) 100%)}
@@ -562,7 +562,7 @@ main > section[id]{scroll-margin-top:108px}
 .copy svg{width:11px;height:11px}
 .copy.is-done{color:var(--gold-2);border-color:var(--gold-3)}
 .visit-map{display:flex;flex-direction:column;gap:9px;min-width:0}
-.map-frame{position:relative;flex:1 1 auto;min-height:236px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface-2);display:flex}
+.map-frame{position:relative;flex:1 1 auto;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;line-height:0;background:var(--surface-2);display:flex}
 .map-frame iframe{position:relative;z-index:1;color-scheme:light;display:block;width:100%;height:236px;min-height:236px;border:0;flex:1 1 auto}
 .map-fallback{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;line-height:1.55}
 .map-fallback svg{width:30px;height:30px;color:var(--gold);opacity:.8}
@@ -582,6 +582,14 @@ main > section[id]{scroll-margin-top:108px}
 .foot-brand{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;letter-spacing:-.02em}
 .foot-lines{margin-top:8px;display:grid;gap:3px;font-size:12px;line-height:1.6;color:var(--on-navy-2)}
 .foot-lines .num{font-family:var(--cond);letter-spacing:.04em;font-size:13px;color:var(--on-navy)}
+.foot-admin{
+  flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:8px;
+  border:1px solid var(--navy-line);color:var(--on-navy);font-size:13px;font-weight:600;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.foot-admin svg{width:13px;height:13px;color:var(--navy-accent);flex:none}
+@media (hover:hover){ .foot-admin:hover{border-color:var(--gold-3);background:rgba(201,168,118,.1)} }
+@media (max-width:520px){ .foot-admin{flex:1 1 100%;justify-content:center} }
 .foot-note{margin-top:16px;padding-top:13px;border-top:1px solid var(--navy-line);font-size:12px;line-height:1.7;color:var(--on-navy-2);opacity:.9}
 .foot-copy{margin-top:10px;font-size:11.5px;letter-spacing:.02em;color:var(--on-navy-2);opacity:.8}
 
@@ -617,7 +625,7 @@ main > section[id]{scroll-margin-top:108px}
 }
 .sh-name{margin-top:10px;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.36;color:var(--ink);padding-right:36px}
 .sh-meta{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.55}
-.sh-photo{position:relative;margin:0;aspect-ratio:800/520;overflow:hidden;background:var(--surface-2)}
+.sh-photo{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
 .sh-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
 .sh-cap{margin:9px 18px 0;font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
 .sh-cap::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--line-2);margin-right:6px;vertical-align:1px}
@@ -632,10 +640,40 @@ main > section[id]{scroll-margin-top:108px}
 .sh-ph .ph-in-lg .ph-mark{font-size:14px}
 .sh-ph .ph-in-lg .ph-name{font-size:clamp(21px,5vw,27px)}
 .sh-ph .ph-in-lg .ph-sub{font-size:12.5px}
+/* ---------- 외부사진 셀 래퍼(16:9) ---------- */
+.sh-ext-cell{position:relative;aspect-ratio:16/9;min-width:0}
+.sh-ext-cell>.sh-ext-big,.sh-ext-cell>.sh-ext-sm{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+/* ---------- 사진 수정 모드(사장님 전용, 일반 방문자에게는 숨김) ---------- */
+.edit-bar{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:110;display:flex;align-items:center;gap:10px;max-width:calc(100% - 20px);padding:7px 8px 7px 14px;border-radius:12px;background:var(--navy);color:var(--on-navy);border:1px solid var(--navy-line);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);font-size:13px;line-height:1.4}
+.edit-bar b{font-weight:700;color:var(--hero-accent);white-space:nowrap}
+.edit-bar span{font-size:12px;color:var(--on-navy-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edit-bar button{flex:none;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--navy-line);color:var(--on-navy);font-size:12.5px;font-weight:700;white-space:nowrap}
+@media (max-width:600px){ .edit-bar span{display:none} }
+.ph-edit-btn{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border-radius:999px;background:rgba(201,168,118,.96);color:#14233A;font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.ph-edit-btn:active{transform:scale(.97)}
+.ph-edit-btn svg{width:15px;height:15px;flex:none}
+.sh-slide>.ph-edit-btn{left:10px;top:10px;right:auto}
+.sh-ext-cell>.ph-edit-btn{right:6px;bottom:6px;top:auto}
+.sh-photo>.ph-edit-btn{right:10px;bottom:10px;top:auto}
+.edit-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.edit-modal[hidden]{display:none}
+.em-scrim{position:absolute;inset:0;background:rgba(6,12,22,.86)}
+.em-card{position:relative;width:100%;max-width:440px;max-height:92dvh;overflow:auto;border-radius:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+.em-card h3{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.em-sub{margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted)}
+.em-prev{margin-top:12px;border-radius:10px;overflow:hidden;background:#0E1622;aspect-ratio:16/9}
+.em-prev img{display:block;width:100%;height:100%;object-fit:cover}
+.em-note{margin-top:8px;font-size:12px;line-height:1.55;color:var(--muted)}
+.em-btns{display:grid;gap:8px;margin-top:12px}
+.em-btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:700;text-align:center;line-height:1.35}
+.em-primary{background:var(--cta-bg);color:var(--cta-ink)}
+.em-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.em-guide{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:11.8px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+.edit-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:130;max-width:calc(100% - 28px);padding:10px 16px;border-radius:14px;background:var(--navy);color:var(--on-navy);font-size:13px;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
 .sh-gallery{position:relative;background:#0E1622;overflow:hidden}
 .sh-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;outline:none}
 .sh-track::-webkit-scrollbar{display:none}
-.sh-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;position:relative;width:100%;aspect-ratio:480/312;background:#0E1622}
+.sh-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;position:relative;width:100%;aspect-ratio:16/9;background:#0E1622}
 .sh-sprite{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-color:#0E1622}
 .sh-gallery .sh-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(15,30,51,.62);color:#F5F0E5;border:1px solid rgba(245,240,229,.3)}
 .sh-gallery .sh-nav svg{width:16px;height:16px}
@@ -644,7 +682,7 @@ main > section[id]{scroll-margin-top:108px}
 .sh-count{position:absolute;right:10px;bottom:10px;z-index:2;padding:3px 10px;border-radius:999px;background:rgba(15,30,51,.74);color:#F5F0E5;font-family:var(--cond);font-size:12.5px;letter-spacing:.04em}
 .sh-thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;-ms-overflow-style:none;background:var(--surface)}
 .sh-thumbs::-webkit-scrollbar{display:none}
-.sh-thumb{flex:0 0 auto;width:60px;height:48px;border-radius:7px;overflow:hidden;border:2px solid transparent;opacity:.72;background:var(--surface-2);padding:0}
+.sh-thumb{flex:0 0 auto;width:72px;height:auto;aspect-ratio:16/9;border-radius:7px;overflow:hidden;border:2px solid transparent;opacity:.72;background:var(--surface-2);padding:0}
 .sh-thumb-p{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .sh-thumb[aria-current="true"]{border-color:var(--gold-2);opacity:1}
 @media (hover:hover){ .sh-nav:hover{background:rgba(15,30,51,.85)} .sh-thumb:hover{opacity:1} }
@@ -973,7 +1011,7 @@ main > section[id]{scroll-margin-top:108px}
         </div>
         <div class="ask-act">
           <a class="btn btn-navy" href="tel:031-414-8020">전화 상담</a>
-          <a class="btn btn-line" href="tel:031-414-8020">전화로 조건 남기기</a>
+          <a class="btn btn-line" href="prompt:법무부동산 홈페이지에 찾는 매물 조건 상담을 요청해 줘">조건 남기기</a>
         </div>
       </div>
     </div>
@@ -1146,7 +1184,7 @@ main > section[id]{scroll-margin-top:108px}
               <li>토지·공장은 토지대장, 용도지역, 진입도로 현황</li>
             </ul>
             <p>방문 전에 전화 주시면 준비할 서류를 안내해 드리고, 
-              <a href="tel:031-414-8020">매물 접수 상담</a>도 전화로 도와드립니다.</p>
+              <a href="prompt:법무부동산 홈페이지를 보고 매물 접수 상담을 요청해 줘">매물 접수 상담</a>을 남겨 주셔도 됩니다.</p>
           </div>
         </details>
 
@@ -1311,10 +1349,11 @@ main > section[id]{scroll-margin-top:108px}
 
         <div class="visit-map">
           <div class="map-frame">
-            <div class="map-fallback">
+            <div class="map-fallback" aria-hidden="true">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-              <span>법무부동산중개주식회사 위치<br>아래 지도 버튼으로 위치 확인과 길찾기를 이용하세요.</span>
+              <span>약도는 Pickle 앱에서 표시됩니다.<br>아래 지도 버튼으로 위치 확인과 길찾기를 이용하세요.</span>
             </div>
+            <iframe src="embed/googlemap/37.363980,126.877686,16" title="법무부동산중개주식회사 위치" style="width:100%;height:236px;border:0"></iframe>
           </div>
           <div class="map-links">
             <a class="map-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%83%81%EB%A1%9D%EA%B5%AC%20%EC%9B%90%EB%8B%B9%EA%B3%A81%EA%B8%B8%2020" target="_blank" rel="noopener" aria-label="네이버 지도에서 법무부동산 위치 보기">
@@ -1351,6 +1390,10 @@ main > section[id]{scroll-margin-top:108px}
           <span>대표전화 <span class="num">031-414-8020</span> · 대표 직통 <span class="num">010-3692-8020</span></span>
         </div>
       </div>
+      <a class="foot-admin" href="prompt:법무부동산 홈페이지에 새 매물 추가하거나 수정해 줘">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        매물 추가·수정
+      </a>
     </div>
     <p class="foot-note">
       게시된 매물 정보는 2026년 12월 18일 기준이며, 최근 등록 매물은 <span id="latest-reg">2026.12.07</span>입니다. 거래·임대 상황에 따라 예고 없이 변경될 수 있으니 정확한 조건은 전화로 확인해 주세요.
@@ -1371,6 +1414,31 @@ main > section[id]{scroll-margin-top:108px}
     <div id="sheet-body"></div>
   </div>
 </div>
+
+<!-- ============ 사장님 전용: 사진 수정 모드 표시줄 · 사진 교체 창 ============ -->
+<div class="edit-bar" id="edit-bar" hidden>
+  <b>사진 수정 모드</b><span>매물 상세에서 사진의 [교체] 버튼을 누르세요</span>
+  <button type="button" id="edit-off">끄기</button>
+</div>
+<div class="edit-modal" id="edit-modal" hidden>
+  <div class="em-scrim" id="em-scrim"></div>
+  <div class="em-card" role="dialog" aria-modal="true" aria-labelledby="em-title">
+    <h3 id="em-title">사진 교체</h3>
+    <p class="em-sub" id="em-sub"></p>
+    <div class="em-prev"><img id="em-img" alt="16:9 가로 규격 미리보기"></div>
+    <p class="em-note">선택한 사진은 가운데 기준 <b>16:9 가로 규격(800×450)</b>으로 자동 크롭되었습니다.</p>
+    <div class="em-btns">
+      <button type="button" class="em-btn em-primary" id="em-apply">① 이 기기에 바로 적용</button>
+      <a class="em-btn em-ghost" id="em-dl" href="#" download>② 16:9 파일 저장</a>
+      <button type="button" class="em-btn em-ghost" id="em-copy">피클에 요청 문구 복사</button>
+      <button type="button" class="em-btn em-ghost" id="em-reset" hidden>이 기기에서 되돌리기</button>
+      <button type="button" class="em-btn em-ghost" id="em-cancel">취소</button>
+    </div>
+    <p class="em-guide" id="em-guide"></p>
+  </div>
+</div>
+<input type="file" id="edit-file" accept="image/*" hidden>
+<div class="edit-toast" id="edit-toast" hidden></div>
 
 <!-- ============ 건물 외부 사진 크게 보기 ============ -->
 <div class="ext-lightbox" id="ext-lightbox" hidden>
@@ -1477,14 +1545,89 @@ main > section[id]{scroll-margin-top:108px}
     apt: '아파트·오피스텔', villa: '빌라·다세대', house: '주택·원룸',
     store: '상가·사무실', land: '토지·임야', factory: '공장·창고'
   };
-  /* 대표사진: 한방 실사진 → 외부·위치 실사 캡처(전면 로드뷰 → 측면 → 위성) → 텍스트 플레이스홀더 */
+  /* ---------- 사진 소스: 스프라이트 셀(480×270 = 16:9) 또는 개별 사진 URL ----------
+     교체 우선순위: 이 기기(localStorage 'cp:<목록번호>:<슬롯>') > custom-photos.json > 내장 CUSTOM_PHOTOS > 원본
+     슬롯: rep(대표사진=실사진 1번), g2~g20(실사진 2번~), front(전면), side(측면), sat(위성) */
   var PH_ICON = '<svg class="ph-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V13l12-8 12 8v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 27v-8h8v8M4 27h24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  var CUSTOM_PHOTOS = {};
+  var CUSTOM_FETCHED = null;
+  var LOCAL_CP = {};
+  function loadLocalCP() {
+    LOCAL_CP = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('cp:') !== 0) continue;
+        var rest = k.slice(3), p = rest.indexOf(':');
+        if (p < 1) continue;
+        var no = rest.slice(0, p), slot = rest.slice(p + 1);
+        var val = localStorage.getItem(k);
+        if (!val) continue;
+        if (!LOCAL_CP[no]) LOCAL_CP[no] = {};
+        LOCAL_CP[no][slot] = val;
+      }
+    } catch (e) {}
+  }
+  function customFor(it) {
+    var no = it.no;
+    return {
+      perm: CUSTOM_PHOTOS[no] || null,
+      fetched: (CUSTOM_FETCHED && CUSTOM_FETCHED[no]) || null,
+      local: LOCAL_CP[no] || null
+    };
+  }
+  function cpSlideUrl(it, k) {
+    var c = customFor(it);
+    var slot = k === 0 ? 'rep' : 'g' + (k + 1);
+    if (c.local && c.local[slot]) return c.local[slot];
+    if (c.fetched) {
+      if (c.fetched[slot]) return c.fetched[slot];
+      if (c.fetched.gallery && c.fetched.gallery[k]) return c.fetched.gallery[k];
+    }
+    if (c.perm) {
+      if (c.perm[slot]) return c.perm[slot];
+      if (c.perm.gallery && c.perm.gallery[k]) return c.perm.gallery[k];
+    }
+    return null;
+  }
+  function photoList(it) {
+    var n = it.photos ? it.photos.length : 0;
+    var c = customFor(it);
+    var glen = 0;
+    if (c.fetched && c.fetched.gallery) glen = Math.max(glen, c.fetched.gallery.length);
+    if (c.perm && c.perm.gallery) glen = Math.max(glen, c.perm.gallery.length);
+    var lk = 0;
+    if (c.local) for (var key in c.local) { if (key.charAt(0) === 'g' && !isNaN(+key.slice(1))) lk = Math.max(lk, +key.slice(1)); }
+    var len = Math.max(n, glen, lk);
+    var out = [];
+    for (var k = 0; k < len; k++) {
+      var u = cpSlideUrl(it, k);
+      if (u) { out.push({ url: u }); continue; }
+      if (it.photos && k < n) out.push({ sprite: it.photos[k], kind: 'sheet' });
+    }
+    if (!out.length) {
+      var rep = cpSlideUrl(it, 0);
+      if (rep) out.push({ url: rep });
+    }
+    return out;
+  }
+  function extSrc(it) {
+    var ex = it.ext || {};
+    var c = customFor(it);
+    var l = c.local || {};
+    function pick(slot, orig) {
+      if (l[slot]) return { url: l[slot] };
+      if (c.fetched && c.fetched[slot]) return { url: c.fetched[slot] };
+      if (c.perm && c.perm[slot]) return { url: c.perm[slot] };
+      return orig ? { sprite: orig, kind: 'ext' } : null;
+    }
+    return { front: pick('front', ex.f), side: pick('side', ex.s), sat: pick('sat', ex.v) };
+  }
   function extRep(it) {
-    var ex = it.ext;
-    if (!ex) return null;
-    if (ex.f) return { c: ex.f, lab: '전면 로드뷰', short: '로드뷰' };
-    if (ex.s) return { c: ex.s, lab: '측면 로드뷰', short: '로드뷰' };
-    if (ex.v) return { c: ex.v, lab: '위치 위성사진', short: '위성' };
+    var ex = extSrc(it);
+    if (ex.front) return { src: ex.front, slot: 'front', lab: '전면 로드뷰', short: '로드뷰' };
+    if (ex.side) return { src: ex.side, slot: 'side', lab: '측면 로드뷰', short: '로드뷰' };
+    if (ex.sat) return { src: ex.sat, slot: 'sat', lab: '위치 위성사진', short: '위성' };
     return null;
   }
   function repAlt(it, r) {
@@ -1497,10 +1640,18 @@ main > section[id]{scroll-margin-top:108px}
     var sub = [it.dong, kind].filter(Boolean).join(' · ');
     return PH_ICON + '<span class="ph-mark">법무부동산</span><span class="ph-name">' + esc(it.name) + '</span><span class="ph-sub">' + esc(sub) + ' · 사진 준비 중</span>';
   }
-  /* 스프라이트 시트 한 칸(480×312)을 배경으로 표시: 시트 10열 × 6행 */
-  function photoStyle(p) {
-    return "background-image:url(photos/sheet-" + p[0] + ".webp);background-size:1000% 600%;background-position:" + ((p[1] / 9) * 100).toFixed(4) + "% " + ((p[2] / 5) * 100).toFixed(4) + "%";
+  /* 스프라이트 시트 한 칸(480×270) 또는 개별 사진 URL을 배경으로 표시: 시트 10열 × 6행 */
+  function srcStyle(src) {
+    if (!src) return '';
+    if (src.sprite) {
+      var p = src.sprite;
+      var dir = src.kind === 'ext' ? 'ext-' : 'sheet-';
+      return "background-image:url(photos/" + dir + p[0] + ".webp);background-size:1000% 600%;background-position:" + ((p[1] / 9) * 100).toFixed(4) + "% " + ((p[2] / 5) * 100).toFixed(4) + "%";
+    }
+    return "background-image:url(\"" + String(src.url).replace(/"/g, '%22').replace(/\\/g, '%5C') + "\");background-size:cover;background-position:center";
   }
+  function photoStyle(p) { return srcStyle({ sprite: p, kind: 'sheet' }); }
+  function extStyle(c) { return srcStyle({ sprite: c, kind: 'ext' }); }
   var CAT_ORDER = ['villa', 'land', 'apt', 'house', 'store', 'factory'];
   var DEALS = ['매매', '전세', '월세'];
   var PAGE = 12;
@@ -1843,16 +1994,17 @@ main > section[id]{scroll-margin-top:108px}
     var h = '';
     h += '<a class="card" href="#l-' + it.idx + '" data-i="' + it.idx + '" aria-label="' + esc(it.name + ' ' + it.deal + ' ' + it.price + ' 상세 보기') + '">';
     h += '<div class="card-media">';
-    if (it.photos) h += '<span class="card-photo" role="img" aria-label="' + esc(it.name + ' 실사진') + '" style="' + photoStyle(it.photos[0]) + '"></span>';
-    else if (extRep(it)) {
-      var rp = extRep(it);
-      h += '<span class="card-ex" role="img" aria-label="' + esc(repAlt(it, rp)) + '"><span class="card-ex-in" style="' + extStyle(rp.c) + '"></span></span>';
+    var pl = photoList(it);
+    var rp = extRep(it);
+    if (pl.length) h += '<span class="card-photo" role="img" aria-label="' + esc(it.name + ' 실사진') + '" style="' + srcStyle(pl[0]) + '"></span>';
+    else if (rp) {
+      h += '<span class="card-ex" role="img" aria-label="' + esc(repAlt(it, rp)) + '"><span class="card-ex-in" style="' + srcStyle(rp.src) + '"></span></span>';
     } else {
       h += '<span class="card-ph" role="img" aria-label="' + esc(it.name + ' ' + (it.kind || CAT_LABEL[it.cat] || '매물') + ' — 사진 준비 중') + '"><span class="ph-in">' + phHTML(it) + '</span></span>';
     }
     h += '<span class="card-badges">';
-    if (it.photos) h += '<span class="real">실사진</span>';
-    else if (extRep(it)) h += '<span class="real">' + extRep(it).short + '</span>';
+    if (pl.length) h += '<span class="real">실사진</span>';
+    else if (rp) h += '<span class="real">' + rp.short + '</span>';
     if (it.rec) h += '<span class="rec">추천</span>';
     h += '<span class="deal">' + esc(it.deal) + '</span></span></div>';
     h += '<div class="card-body">';
@@ -2125,39 +2277,42 @@ main > section[id]{scroll-margin-top:108px}
     h += '</tbody></table></section>';
     return h;
   }
-  function extStyle(c) {
-    return "background-image:url(photos/ext-" + c[0] + ".webp);background-size:1000% 600%;background-position:" + ((c[1] / 9) * 100).toFixed(4) + "% " + ((c[2] / 5) * 100).toFixed(4) + "%";
-  }
   function extHTML(it) {
-    var ex = it.ext;
-    if (!ex) return '';
+    var ex = extSrc(it);
+    if (!ex.front && !ex.side && !ex.sat) return '';
     var nm = it.name || '건물';
     var labs = [];
-    if (ex.f) labs.push('전면');
-    if (ex.s) labs.push('측면');
-    if (ex.v) labs.push('위성');
-    function cell(c, lab, big) {
+    if (ex.front) labs.push('전면');
+    if (ex.side) labs.push('측면');
+    if (ex.sat) labs.push('위성');
+    var ep = isEdit();
+    function cell(src, slot, lab, big) {
       var cap = nm + ' ' + (lab === '위성' ? '위치 위성사진(빨간 원이 매물 위치)' : lab + ' 로드뷰 사진');
-      return '<button type="button" class="' + (big ? 'sh-ext-big' : 'sh-ext-sm') + '" data-ext-sheet="' + c[0] + '" data-ext-col="' + c[1] + '" data-ext-row="' + c[2] + '" data-extcap="' + esc(cap) + '" aria-label="' + esc(nm + ' ' + lab + ' 사진 크게 보기') + '">' +
-        '<span class="sh-ext-img" role="img" aria-label="' + esc(cap) + '" style="' + extStyle(c) + '"></span>' +
-        '<span class="sh-ext-tag">' + esc(lab) + '</span></button>';
+      return '<div class="sh-ext-cell"><button type="button" class="' + (big ? 'sh-ext-big' : 'sh-ext-sm') + '" data-ext-slot="' + slot + '" data-extcap="' + esc(cap) + '" aria-label="' + esc(nm + ' ' + lab + ' 사진 크게 보기') + '">' +
+        '<span class="sh-ext-img" role="img" aria-label="' + esc(cap) + '" style="' + srcStyle(src) + '"></span>' +
+        '<span class="sh-ext-tag">' + esc(lab) + '</span></button>' +
+        (ep ? editBtn(slot, lab + ' 교체') : '') + '</div>';
     }
     var h = '<section class="sh-ext" aria-label="건물 외부·위치 사진">';
     h += '<div class="sh-ext-head"><h3>건물 외부·위치 사진</h3><span>' + esc(labs.join(' · ')) + '</span></div>';
     h += '<div class="sh-ext-body">';
-    if (ex.f && ex.s) {
-      h += cell(ex.f, '전면', true);
-      h += '<div class="sh-ext-row">' + cell(ex.s, '측면', false) + (ex.v ? cell(ex.v, '위성', false) : '') + '</div>';
-    } else if (ex.f) {
-      h += cell(ex.f, '전면', true);
-      if (ex.v) h += cell(ex.v, '위성', true);
-    } else if (ex.v) {
-      h += cell(ex.v, '위성', true);
+    if (ex.front && ex.side) {
+      h += cell(ex.front, 'front', '전면', true);
+      h += '<div class="sh-ext-row">' + cell(ex.side, 'side', '측면', false) + (ex.sat ? cell(ex.sat, 'sat', '위성', false) : '') + '</div>';
+    } else if (ex.front) {
+      h += cell(ex.front, 'front', '전면', true);
+      if (ex.sat) h += cell(ex.sat, 'sat', '위성', true);
+    } else if (ex.side) {
+      h += cell(ex.side, 'side', '측면', true);
+      if (ex.sat) h += cell(ex.sat, 'sat', '위성', true);
+    } else if (ex.sat) {
+      h += cell(ex.sat, 'sat', '위성', true);
     }
     h += '</div>';
     var src = [];
-    if (ex.f || ex.s) src.push('전면·측면 카카오맵 로드뷰');
-    if (ex.v) src.push(ex.vg ? '위성 구글 위성지도(빨간 원=매물 위치)' : '위성 네이버 위성지도(빨간 원=매물 위치)');
+    if (ex.front || ex.side) src.push('전면·측면 카카오맵 로드뷰');
+    if (ex.sat) src.push((it.ext && it.ext.vg) ? '위성 구글 위성지도(빨간 원=매물 위치)' : '위성 네이버 위성지도(빨간 원=매물 위치)');
+    if ((ex.front && ex.front.url) || (ex.side && ex.side.url) || (ex.sat && ex.sat.url)) src.push('교체 사진 포함');
     h += '<p class="sh-ext-src">' + esc(src.join(' · ')) + ' · 참고용 위치 사진이며 누르면 크게 볼 수 있습니다.</p>';
     h += '</section>';
     return h;
@@ -2225,13 +2380,18 @@ main > section[id]{scroll-margin-top:108px}
   function sheetHTML(it) {
     var f = floorInfo(it.floor);
     var h = '';
+    var pl = photoList(it);
+    var rp = extRep(it);
+    var ep = isEdit();
 
-    if (it.photos) {
-      var pn = it.photos.length;
+    if (pl.length) {
+      var pn = pl.length;
       h += '<div class="sh-gallery" id="sh-gallery">';
       h += '<div class="sh-track" id="sh-track" tabindex="0" role="group" aria-label="' + esc(it.name + ' 실사진 ' + pn + '장') + '">';
-      it.photos.forEach(function (p, k) {
-        h += '<figure class="sh-slide"><span class="sh-sprite" role="img" aria-label="' + esc(it.name + ' 실사진 ' + (k + 1) + ' / ' + pn) + '" style="' + photoStyle(p) + '"></span></figure>';
+      pl.forEach(function (src, k) {
+        var edslot = k === 0 ? 'rep' : 'g' + (k + 1);
+        h += '<figure class="sh-slide"><span class="sh-sprite" role="img" aria-label="' + esc(it.name + ' 실사진 ' + (k + 1) + ' / ' + pn) + '" style="' + srcStyle(src) + '"></span>' +
+          (ep ? editBtn(edslot, k === 0 ? '대표사진 교체' : '사진 교체') : '') + '</figure>';
       });
       h += '</div>';
       if (pn > 1) {
@@ -2242,21 +2402,21 @@ main > section[id]{scroll-margin-top:108px}
       h += '</div>';
       if (pn > 1) {
         h += '<div class="sh-thumbs" id="sh-thumbs" role="group" aria-label="실사진 고르기">';
-        it.photos.forEach(function (p, k) {
-          h += '<button type="button" class="sh-thumb" data-k="' + k + '" aria-current="' + (k === 0 ? 'true' : 'false') + '" aria-label="사진 ' + (k + 1) + ' 보기"><span class="sh-thumb-p" style="' + photoStyle(p) + '"></span></button>';
+        pl.forEach(function (src, k) {
+          h += '<button type="button" class="sh-thumb" data-k="' + k + '" aria-current="' + (k === 0 ? 'true' : 'false') + '" aria-label="사진 ' + (k + 1) + ' 보기"><span class="sh-thumb-p" style="' + srcStyle(src) + '"></span></button>';
         });
         h += '</div>';
       }
       h += '<p class="sh-cap">실사진 ' + pn + '장' + (pn > 1 ? ' · 좌우로 넘겨 보실 수 있습니다' : '') + '</p>';
-    } else if (extRep(it)) {
-      var rr = extRep(it);
-      h += '<div class="sh-photo sh-photo-ext"><button type="button" class="sh-rep" data-ext-sheet="' + rr.c[0] + '" data-ext-col="' + rr.c[1] + '" data-ext-row="' + rr.c[2] + '" data-extcap="' + esc(repAlt(it, rr)) + '" aria-label="' + esc(it.name + ' 대표사진 크게 보기') + '"><span class="sh-rep-img" role="img" aria-label="' + esc(repAlt(it, rr)) + '" style="' + extStyle(rr.c) + '"></span><span class="sh-rep-tag">' + esc(rr.lab) + '</span></button></div>';
+    } else if (rp) {
+      h += '<div class="sh-photo sh-photo-ext"><button type="button" class="sh-rep" data-ext-slot="' + rp.slot + '" data-extcap="' + esc(repAlt(it, rp)) + '" aria-label="' + esc(it.name + ' 대표사진 크게 보기') + '"><span class="sh-rep-img" role="img" aria-label="' + esc(repAlt(it, rp)) + '" style="' + srcStyle(rp.src) + '"></span><span class="sh-rep-tag">' + esc(rp.lab) + '</span></button>' +
+        (ep ? editBtn('rep', '대표사진 교체') : '') + '</div>';
       var rsrc;
-      if (rr.lab === '위치 위성사진') rsrc = (it.ext && it.ext.vg ? '구글 위성지도' : '네이버 위성지도') + '(빨간 원=매물 위치)';
+      if (rp.lab === '위치 위성사진') rsrc = (it.ext && it.ext.vg ? '구글 위성지도' : '네이버 위성지도') + '(빨간 원=매물 위치)';
       else rsrc = '카카오맵 로드뷰';
       h += '<p class="sh-cap">대표사진 · ' + esc(rsrc) + ' · 누르면 크게 볼 수 있습니다</p>';
     } else {
-      h += '<div class="sh-photo sh-ph"><div class="ph-in ph-in-lg">' + phHTML(it) + '</div></div>';
+      h += '<div class="sh-photo sh-ph"><div class="ph-in ph-in-lg">' + phHTML(it) + '</div>' + (ep ? editBtn('rep', '대표사진 넣기') : '') + '</div>';
       h += '<p class="sh-cap">실사진·위치 사진 준비 중 · 사진은 문의 시 안내해 드립니다</p>';
     }
     h += '<div class="sh-top">';
@@ -2281,7 +2441,7 @@ main > section[id]{scroll-margin-top:108px}
     h += '<div class="sh-copy-fallback" id="sh-copy-fallback" hidden><p>복사가 막힌 화면입니다. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p><textarea id="sh-copy-text" readonly aria-label="블로그용 매물분석표 글"></textarea></div>';
     h += '<div class="sh-actions">';
     h += '<a class="btn btn-navy" href="tel:031-414-8020">전화 문의<span class="num">031-414-8020</span></a>';
-    h += '<a class="btn btn-line" href="sms:010-3692-8020">문자 상담<span class="num">010-3692-8020</span></a>';
+    h += '<a class="btn btn-line" href="prompt:법무부동산 홈페이지에서 고른 매물 상담을 요청해 줘">이 매물 상담 요청</a>';
     h += '<button class="btn btn-line btn-copy" type="button" id="sh-copy-blog"><span>📋 블로그용 분석표 복사</span></button>';
     h += '</div>';
     return h;
@@ -2289,12 +2449,14 @@ main > section[id]{scroll-margin-top:108px}
 
   function setupGallery(it) {
     var track = document.getElementById('sh-track');
-    if (!track || !it.photos) return;
+    if (!track) return;
+    var pl = photoList(it);
+    if (!pl.length) return;
     var thumbs = sheetBody.querySelectorAll('.sh-thumb');
     var count = document.getElementById('sh-count');
     var prev = document.getElementById('sh-prev');
     var next = document.getElementById('sh-next');
-    var n = it.photos.length;
+    var n = pl.length;
     var cur = 0;
     function mark(k) {
       if (count) count.textContent = (k + 1) + ' / ' + n;
@@ -2342,20 +2504,31 @@ main > section[id]{scroll-margin-top:108px}
   var extLbClose = document.getElementById('ext-lb-close');
   var extLbScrim = document.getElementById('ext-lb-scrim');
   var extLbReturn = null;
-  function openExt(sheet, col, row, cap) {
-    if (!extLb || !extLbImg || sheet === null || sheet === undefined || sheet === '') return;
+  function openExtSrc(src, cap) {
+    if (!extLb || !extLbImg || !src) return;
     extLbReturn = document.activeElement;
-    extLbImg.style.backgroundImage = 'url(photos/ext-' + sheet + '.webp)';
-    extLbImg.style.backgroundPosition = ((Number(col) / 9) * 100).toFixed(4) + '% ' + ((Number(row) / 5) * 100).toFixed(4) + '%';
+    if (src.sprite) {
+      extLbImg.style.backgroundImage = 'url(photos/ext-' + src.sprite[0] + '.webp)';
+      extLbImg.style.backgroundSize = '1000% 600%';
+      extLbImg.style.backgroundPosition = ((src.sprite[1] / 9) * 100).toFixed(4) + '% ' + ((src.sprite[2] / 5) * 100).toFixed(4) + '%';
+    } else {
+      extLbImg.style.backgroundImage = 'url("' + String(src.url).replace(/"/g, '%22') + '")';
+      extLbImg.style.backgroundSize = 'cover';
+      extLbImg.style.backgroundPosition = 'center';
+    }
     extLbImg.setAttribute('aria-label', cap || '건물 외부 사진');
     if (extLbCap) extLbCap.textContent = cap || '';
     extLb.hidden = false;
     if (extLbClose) { try { extLbClose.focus(); } catch (e) {} }
   }
+  function openExt(sheet, col, row, cap) {
+    if (sheet === null || sheet === undefined || sheet === '') return;
+    openExtSrc({ sprite: [Number(sheet), Number(col), Number(row)] }, cap);
+  }
   function closeExt() {
     if (!extLb || extLb.hidden) return;
     extLb.hidden = true;
-    if (extLbImg) extLbImg.style.backgroundImage = '';
+    if (extLbImg) { extLbImg.style.backgroundImage = ''; extLbImg.style.backgroundSize = ''; extLbImg.style.backgroundPosition = ''; }
     if (extLbReturn && extLbReturn.focus) { try { extLbReturn.focus(); } catch (e) {} }
     extLbReturn = null;
   }
@@ -2466,13 +2639,24 @@ main > section[id]{scroll-margin-top:108px}
     legacy();
   }
   sheetBody.addEventListener('click', function (e) {
+    var eb = e.target.closest ? e.target.closest('.ph-edit-btn') : null;
+    if (eb) { e.preventDefault(); e.stopPropagation(); startEdit(eb.getAttribute('data-edit-slot'), eb.getAttribute('data-edit-label')); return; }
     var ex = e.target.closest ? e.target.closest('.sh-ext-big, .sh-ext-sm, .sh-rep') : null;
-    if (ex) { openExt(ex.getAttribute('data-ext-sheet'), ex.getAttribute('data-ext-col'), ex.getAttribute('data-ext-row'), ex.getAttribute('data-extcap')); return; }
+    if (ex) {
+      var sl = ex.getAttribute('data-ext-slot');
+      if (sl && currentItem) {
+        var xs = extSrc(currentItem);
+        openExtSrc(sl === 'front' ? xs.front : sl === 'side' ? xs.side : sl === 'sat' ? xs.sat : null, ex.getAttribute('data-extcap'));
+      } else {
+        openExt(ex.getAttribute('data-ext-sheet'), ex.getAttribute('data-ext-col'), ex.getAttribute('data-ext-row'), ex.getAttribute('data-extcap'));
+      }
+      return;
+    }
     var b = e.target.closest ? e.target.closest('#sh-copy-blog') : null;
     if (b) copyBlog(currentItem, b);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (extLb && !extLb.hidden) { closeExt(); return; } closeSheet(); return; }
+    if (e.key === 'Escape') { if (editModal && !editModal.hidden) { closeEditModal(); return; } if (extLb && !extLb.hidden) { closeExt(); return; } closeSheet(); return; }
     if (e.key !== 'Tab' || sheetWrap.hidden) return;
     var f = document.getElementById('sheet').querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
     if (!f.length) return;
@@ -2480,6 +2664,226 @@ main > section[id]{scroll-margin-top:108px}
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+
+  /* ================= 사장님 전용 사진 수정 모드 =================
+     켜는 법: 주소에 ?edit=1  또는  푸터 사업자 정보를 2.4초 안에 5번 탭  또는  미니앱에서 같은 탭
+     일반 방문자에게는 표시줄·교체 버튼이 나타나지 않는다. */
+  var EDIT_SESSION = 'beopmu-edit';
+  var editOn = false;
+  var editBar = document.getElementById('edit-bar');
+  var editOff = document.getElementById('edit-off');
+  var editModal = document.getElementById('edit-modal');
+  var emScrim = document.getElementById('em-scrim');
+  var emImg = document.getElementById('em-img');
+  var emTitle = document.getElementById('em-title');
+  var emSub = document.getElementById('em-sub');
+  var emDl = document.getElementById('em-dl');
+  var emApply = document.getElementById('em-apply');
+  var emCopy = document.getElementById('em-copy');
+  var emReset = document.getElementById('em-reset');
+  var emCancel = document.getElementById('em-cancel');
+  var emGuide = document.getElementById('em-guide');
+  var editToast = document.getElementById('edit-toast');
+  var editFile = document.getElementById('edit-file');
+  var pendingEdit = null;
+  var toastTimer = null;
+
+  function slotName(slot) {
+    if (slot === 'rep') return '대표사진';
+    if (slot === 'front') return '전면 로드뷰';
+    if (slot === 'side') return '측면 로드뷰';
+    if (slot === 'sat') return '위성사진';
+    var m = /^g(\d+)$/.exec(slot || '');
+    if (m) return '실사진 ' + m[1] + '번';
+    return '사진';
+  }
+  function editBtn(slot, label) {
+    var lb = label || '사진 교체';
+    return '<button type="button" class="ph-edit-btn" data-edit-slot="' + esc(slot) + '" data-edit-label="' + esc(lb) + '" aria-label="' + esc(lb) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4V8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>' + esc(lb) + '</span></button>';
+  }
+  function toast(msg) {
+    if (!editToast) return;
+    editToast.textContent = msg;
+    editToast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { editToast.hidden = true; }, 3200);
+  }
+  function isEdit() { return editOn; }
+  function rerenderSheet() {
+    if (!currentItem || !sheetWrap || sheetWrap.hidden) return;
+    var sh = document.getElementById('sheet');
+    var top = sh ? sh.scrollTop : 0;
+    sheetBody.innerHTML = sheetHTML(currentItem);
+    setupGallery(currentItem);
+    if (sh) sh.scrollTop = top;
+  }
+  function setEdit(on) {
+    editOn = !!on;
+    try { if (editOn) sessionStorage.setItem(EDIT_SESSION, '1'); else sessionStorage.removeItem(EDIT_SESSION); } catch (e) {}
+    document.documentElement.classList.toggle('edit-on', editOn);
+    if (editBar) editBar.hidden = !editOn;
+    if (editModal && !editModal.hidden) closeEditModal();
+    render();
+    rerenderSheet();
+  }
+  function dataUrlToBlob(u) {
+    var p = u.split(','), m = /:([^;]+);base64/.exec(p[0]), bin = atob(p[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: m ? m[1] : 'image/jpeg' });
+  }
+  /* 선택한 사진을 가운데 기준 16:9(800×450)로 크롭해 WebP(미지원 시 JPG)로 만든다 */
+  function cropPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var SW = 800, SH = 450;
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error('empty');
+          var cw, ch, sx, sy;
+          if (w / h > 16 / 9) { ch = h; cw = Math.round(h * 16 / 9); sx = Math.round((w - cw) / 2); sy = 0; }
+          else { cw = w; ch = Math.round(w * 9 / 16); sx = 0; sy = Math.round((h - ch) / 2); }
+          var cv = document.createElement('canvas');
+          cv.width = SW; cv.height = SH;
+          var cx = cv.getContext('2d');
+          cx.imageSmoothingEnabled = true;
+          if ('imageSmoothingQuality' in cx) cx.imageSmoothingQuality = 'high';
+          cx.fillStyle = '#0E1622'; cx.fillRect(0, 0, SW, SH);
+          cx.drawImage(img, sx, sy, cw, ch, 0, 0, SW, SH);
+          var dataUrl = '';
+          try { dataUrl = cv.toDataURL('image/webp', 0.82); } catch (e) {}
+          if (!/^data:image\/webp/.test(dataUrl)) dataUrl = cv.toDataURL('image/jpeg', 0.86);
+          var mime = (/^data:([^;]+)/.exec(dataUrl) || [])[1] || 'image/jpeg';
+          var ext = mime === 'image/webp' ? 'webp' : (mime === 'image/png' ? 'png' : 'jpg');
+          URL.revokeObjectURL(url);
+          resolve({ dataUrl: dataUrl, blob: dataUrlToBlob(dataUrl), ext: ext, sw: w, sh: h });
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+  function closeEditModal() {
+    if (editModal) editModal.hidden = true;
+    if (pendingEdit && pendingEdit.blobUrl) { try { URL.revokeObjectURL(pendingEdit.blobUrl); } catch (e) {} }
+    pendingEdit = null;
+  }
+  function openEditModal() {
+    var pe = pendingEdit;
+    if (!pe) return;
+    pe.filename = pe.no + '-' + pe.slot + '.' + pe.ext;
+    emTitle.textContent = '목록 ' + pe.no + ' · ' + slotName(pe.slot) + ' 바꾸기';
+    emSub.textContent = '선택한 사진(' + pe.sw + '×' + pe.sh + ')을 16:9 가로 규격으로 잘랐습니다.';
+    emImg.src = pe.dataUrl;
+    emDl.href = pe.blobUrl;
+    emDl.download = pe.filename;
+    emDl.textContent = '② 16:9 파일 저장 (' + pe.filename + ')';
+    var hasLocal = false;
+    try { hasLocal = !!localStorage.getItem('cp:' + pe.no + ':' + pe.slot); } catch (e) {}
+    emReset.hidden = !hasLocal;
+    emGuide.textContent = '①을 누르면 이 기기 화면에 바로 반영됩니다. ②로 저장한 파일을 피클에게 보내며 "법무부동산 홈페이지 목록 ' + pe.no + ' ' + slotName(pe.slot) + ' 바꿔줘"라고 하면 모든 방문자에게 영구 반영됩니다 (photos/custom/' + pe.filename + ').';
+    editModal.hidden = false;
+    try { emApply.focus(); } catch (e) {}
+  }
+  function startEdit(slot, label) {
+    if (!currentItem) return;
+    pendingEdit = { no: currentItem.no, slot: slot, label: label || '사진 교체', itemIdx: currentItem.idx };
+    try { editFile.value = ''; } catch (e) {}
+    if (editFile) editFile.click();
+  }
+  if (editFile) editFile.addEventListener('change', function () {
+    var f = editFile.files && editFile.files[0];
+    if (!f || !pendingEdit) return;
+    cropPhoto(f).then(function (res) {
+      if (!pendingEdit) return;
+      pendingEdit.dataUrl = res.dataUrl;
+      pendingEdit.blob = res.blob;
+      pendingEdit.ext = res.ext;
+      pendingEdit.sw = res.sw;
+      pendingEdit.sh = res.sh;
+      pendingEdit.blobUrl = URL.createObjectURL(res.blob);
+      openEditModal();
+    }).catch(function () { toast('사진을 읽지 못했습니다. 다른 사진으로 다시 시도해 주세요.'); pendingEdit = null; });
+  });
+  if (emApply) emApply.addEventListener('click', function () {
+    if (!pendingEdit) return;
+    var pe = pendingEdit;
+    try { localStorage.setItem('cp:' + pe.no + ':' + pe.slot, pe.dataUrl); }
+    catch (e) { toast('이 기기 저장 공간이 부족합니다. ② 파일 저장을 이용해 주세요.'); return; }
+    loadLocalCP();
+    closeEditModal();
+    render();
+    if (sheetWrap && !sheetWrap.hidden && currentItem && currentItem.no === pe.no) rerenderSheet();
+    toast('이 기기에 반영했습니다 · 목록 ' + pe.no + ' ' + slotName(pe.slot));
+  });
+  if (emReset) emReset.addEventListener('click', function () {
+    if (!pendingEdit) return;
+    var pe = pendingEdit;
+    try { localStorage.removeItem('cp:' + pe.no + ':' + pe.slot); } catch (e) {}
+    loadLocalCP();
+    closeEditModal();
+    render();
+    if (sheetWrap && !sheetWrap.hidden && currentItem && currentItem.no === pe.no) rerenderSheet();
+    toast('이 기기에서 바꾼 사진을 되돌렸습니다');
+  });
+  if (emCopy) emCopy.addEventListener('click', function () {
+    if (!pendingEdit) return;
+    var txt = '법무부동산 홈페이지 목록 ' + pendingEdit.no + ' ' + slotName(pendingEdit.slot) + ' 바꿔줘';
+    var okc = false;
+    try {
+      var t = document.createElement('textarea');
+      t.value = txt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '0'; t.style.left = '0'; t.style.opacity = '0';
+      document.body.appendChild(t); t.focus(); t.select();
+      okc = document.execCommand('copy');
+      document.body.removeChild(t);
+    } catch (e) { okc = false; }
+    toast(okc ? '요청 문구를 복사했습니다: ' + txt : '요청 문구: ' + txt);
+  });
+  if (emCancel) emCancel.addEventListener('click', closeEditModal);
+  if (emScrim) emScrim.addEventListener('click', closeEditModal);
+  if (editOff) editOff.addEventListener('click', function () {
+    setEdit(false);
+    toast('사진 수정 모드를 껐습니다');
+  });
+  /* 비밀 입구: 푸터 사업자 정보 영역을 2.4초 안에 5번 탭 */
+  (function secretEdit() {
+    var el = document.querySelector('.foot-lines');
+    if (!el) return;
+    var cnt = 0, tm = null;
+    el.addEventListener('click', function () {
+      cnt++;
+      clearTimeout(tm);
+      tm = setTimeout(function () { cnt = 0; }, 2400);
+      if (cnt >= 5) {
+        cnt = 0; clearTimeout(tm);
+        setEdit(!editOn);
+        toast(editOn ? '사진 수정 모드가 켜졌습니다 (사장님 전용)' : '사진 수정 모드를 껐습니다');
+      }
+    });
+  })();
+  /* custom-photos.json 이 있으면 불러와 반영(없거나 막힌 환경에서는 내장 CUSTOM_PHOTOS 사용) */
+  (function loadCustomJson() {
+    if (!/^https?:/.test(location.protocol) || !window.fetch) return;
+    try {
+      fetch('custom-photos.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return;
+        CUSTOM_FETCHED = j;
+        render();
+        if (sheetWrap && !sheetWrap.hidden && currentItem) rerenderSheet();
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+  /* 초기 상태: ?edit=1 · #edit · 같은 세션에서 켠 상태 */
+  loadLocalCP();
+  try {
+    if (/[?&]edit=1(&|$)/.test(location.search) || location.hash === '#edit' || sessionStorage.getItem(EDIT_SESSION) === '1') editOn = true;
+  } catch (e) {}
+  if (editOn) {
+    document.documentElement.classList.add('edit-on');
+    if (editBar) editBar.hidden = false;
+  }
 
   /* ---------- 주소 복사 ---------- */
   var copyBtn = document.getElementById('copy-addr');
