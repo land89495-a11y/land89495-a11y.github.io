@@ -1648,7 +1648,7 @@ main > section[id]{scroll-margin-top:108px}
       var dir = src.kind === 'ext' ? 'ext-' : 'sheet-';
       return "background-image:url(photos/" + dir + p[0] + ".webp);background-size:1000% 600%;background-position:" + ((p[1] / 9) * 100).toFixed(4) + "% " + ((p[2] / 5) * 100).toFixed(4) + "%";
     }
-    return "background-image:url(\"" + String(src.url).replace(/"/g, '%22').replace(/\\/g, '%5C') + "\");background-size:cover;background-position:center";
+    return "background-image:url('" + String(src.url).replace(/'/g, '%27').replace(/"/g, '%22').replace(/\\/g, '%5C') + "');background-size:cover;background-position:center";
   }
   function photoStyle(p) { return srcStyle({ sprite: p, kind: 'sheet' }); }
   function extStyle(c) { return srcStyle({ sprite: c, kind: 'ext' }); }
