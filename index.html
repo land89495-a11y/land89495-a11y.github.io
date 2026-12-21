@@ -673,8 +673,10 @@ main > section[id]{scroll-margin-top:108px}
 .sh-gallery{position:relative;background:#0E1622;overflow:hidden}
 .sh-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;outline:none}
 .sh-track::-webkit-scrollbar{display:none}
-.sh-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;position:relative;width:100%;aspect-ratio:16/9;background:#0E1622}
-.sh-sprite{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-color:#0E1622}
+.sh-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;position:relative;width:100%;aspect-ratio:16/9;background:#0E1622;cursor:zoom-in}
+.sh-track.is-dragging .sh-slide{cursor:grabbing}
+.sh-sprite{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-color:#0E1622;pointer-events:none}
+.sh-slide-tag{position:absolute;left:10px;bottom:10px;z-index:1;padding:3px 9px;border-radius:999px;background:rgba(15,30,51,.78);color:#F5F0E5;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.6;pointer-events:none}
 .sh-gallery .sh-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(15,30,51,.62);color:#F5F0E5;border:1px solid rgba(245,240,229,.3)}
 .sh-gallery .sh-nav svg{width:16px;height:16px}
 .sh-gallery .sh-nav.prev{left:8px}
@@ -686,60 +688,35 @@ main > section[id]{scroll-margin-top:108px}
 .sh-thumb-p{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .sh-thumb[aria-current="true"]{border-color:var(--gold-2);opacity:1}
 @media (hover:hover){ .sh-nav:hover{background:rgba(15,30,51,.85)} .sh-thumb:hover{opacity:1} }
-.sh-price{display:flex;align-items:baseline;gap:8px;padding:14px 18px 0;line-height:1.2}
-.sh-price .cap{font-size:11.5px;font-weight:600;color:var(--muted)}
-.sh-price b{font-size:25px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:lining-nums}
-.sh-price b .slash{font-weight:300;color:var(--gold-3);margin:0 4px}
-.sh-kv{margin:14px 18px 0;border-top:1px solid var(--line)}
-.sh-kv > div{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.sh-kv dt{flex:none;width:52px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.01em;padding-top:1px}
-.sh-kv dd{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.55;color:var(--ink)}
-.sh-kv dd em{font-style:normal;font-weight:500;color:var(--muted);font-size:12px;margin-left:3px}
-.sh-kv dd .ln{display:block}
-.sh-kv dd .ln + .ln{margin-top:1px}
-.sh-note{margin:14px 18px 0;padding-top:12px;border-top:1px solid var(--line)}
-.sh-note h3{font-size:11.5px;font-weight:700;color:var(--gold-2);letter-spacing:.02em}
-.sh-note p{margin-top:5px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
-/* ---------- 매물분석표 ---------- */
-.sh-analysis{margin:16px 18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.sh-an-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--navy);color:var(--on-navy)}
-.sh-an-head h3{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.05em;color:var(--on-navy)}
-.sh-an-head h3::before{content:"";display:inline-block;width:4px;height:13px;border-radius:1px;background:var(--navy-accent)}
-.sh-an-head span{font-size:11px;letter-spacing:.03em;color:var(--on-navy-2);white-space:nowrap}
-.sh-an-table{width:100%;border-collapse:collapse}
-.sh-an-table tr{border-top:1px solid var(--line)}
-.sh-an-table tr:first-child{border-top:0}
-.sh-an-table th{width:92px;padding:8px 8px 8px 14px;text-align:left;vertical-align:top;font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--muted);background:var(--surface-2);white-space:nowrap}
-.sh-an-table td{padding:8px 14px 8px 10px;font-size:12.8px;font-weight:600;line-height:1.55;color:var(--ink);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
-.sh-an-table td strong{font-weight:700}
-.sh-an-table td em{font-style:normal;font-weight:500;font-size:11.5px;color:var(--muted);margin-left:3px}
-.sh-an-table td .ln{display:block}
-.sh-an-table td .sub{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.55;color:var(--muted)}
-.sh-an-table tr.sh-an-office td{font-size:11.8px;font-weight:500;color:var(--ink-2)}
-.sh-an-table tr.sh-an-office td b{font-weight:700;color:var(--ink)}
-/* ---------- 건물 외부·위치 사진 ---------- */
-.sh-ext{margin:12px 18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.sh-ext-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.sh-ext-head h3{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.05em;color:var(--ink)}
-.sh-ext-head h3::before{content:"";display:inline-block;width:4px;height:13px;border-radius:1px;background:var(--gold-2)}
-.sh-ext-head span{font-size:11px;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
-.sh-ext-body{display:flex;flex-direction:column;gap:4px;padding:4px}
-.sh-ext-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.sh-ext-big,.sh-ext-sm{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--surface-2);cursor:zoom-in;line-height:0}
-.sh-ext-big{aspect-ratio:16/9}
-.sh-ext-sm{aspect-ratio:16/9}
-.sh-ext-img{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-color:#0E1622}
-.sh-ext-tag{position:absolute;left:7px;top:7px;padding:2px 8px;border-radius:999px;background:rgba(15,30,51,.78);color:#F5F0E5;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.6}
-@media (hover:hover){ .sh-ext-big:hover .sh-ext-img,.sh-ext-sm:hover .sh-ext-img{opacity:.92} }
-.sh-ext-src{margin:0;padding:8px 12px 10px;font-size:11px;line-height:1.55;color:var(--muted)}
-.ext-lightbox{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px}
+/* ---------- 전체화면 사진 앨범(라이트박스) ---------- */
+.ext-lightbox{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
 .ext-lightbox[hidden]{display:none}
-.ext-lb-scrim{position:absolute;inset:0;background:rgba(6,12,22,.9)}
-.ext-lb-box{position:relative;margin:0;max-width:min(100%,760px);width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
-.ext-lb-img{display:block;width:100%;max-width:760px;aspect-ratio:16/9;max-height:78vh;max-height:78dvh;border-radius:10px;background-color:#0E1622;background-repeat:no-repeat;background-size:1000% 600%}
-.ext-lb-box figcaption{font-size:12.5px;line-height:1.5;color:#F5F0E5;text-align:center;padding:0 8px}
-.ext-lb-close{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(15,30,51,.92);border:1px solid rgba(245,240,229,.35);color:#F5F0E5}
+.ext-lb-scrim{position:absolute;inset:0;background:#060C16}
+.ext-lb-box{position:relative;margin:0;width:100%;max-width:min(100%,860px);min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ext-lb-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0E1622;box-shadow:0 24px 60px -24px rgba(0,0,0,.85);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.ext-lb-stage.is-dragging{cursor:grabbing}
+.ext-lb-track{display:flex;height:100%;will-change:transform;transition:transform .28s cubic-bezier(.22,.9,.28,1)}
+.ext-lb-slide{position:relative;flex:0 0 100%;width:100%;height:100%;background:#0E1622}
+.ext-lb-img{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-color:#0E1622;pointer-events:none}
+.ext-lb-close{position:absolute;top:8px;right:8px;z-index:4;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(15,30,51,.82);border:1px solid rgba(245,240,229,.35);color:#F5F0E5}
 .ext-lb-close svg{width:14px;height:14px}
+.ext-lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(15,30,51,.58);color:#F5F0E5;border:1px solid rgba(245,240,229,.32)}
+.ext-lb-nav svg{width:18px;height:18px}
+.ext-lb-nav.prev{left:8px}
+.ext-lb-nav.next{right:8px}
+.ext-lb-nav[hidden]{display:none}
+.ext-lb-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;padding:0 6px}
+.ext-lb-dots[hidden]{display:none}
+.ext-lb-dot{position:relative;width:20px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+.ext-lb-dot::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(245,240,229,.32);transition:background .18s ease,transform .18s ease}
+.ext-lb-dot[aria-current="true"]::before{background:#E3C690;transform:scale(1.25)}
+.ext-lb-info{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;width:100%}
+.ext-lb-label{padding:3px 11px;border-radius:999px;background:rgba(201,168,118,.16);border:1px solid rgba(201,168,118,.48);color:#EBCF9F;font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.6;white-space:nowrap}
+.ext-lb-count{font-family:var(--cond);font-size:13.5px;letter-spacing:.06em;color:#F5F0E5;padding:3px 10px;border-radius:999px;background:rgba(15,30,51,.78);border:1px solid rgba(245,240,229,.24);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ext-lb-cap{margin:0;font-size:12.5px;line-height:1.5;color:#C9D2DE;text-align:center;padding:0 8px;max-width:100%}
+@media (hover:hover){ .ext-lb-nav:hover{background:rgba(15,30,51,.85)} .ext-lb-dot:hover::before{background:rgba(245,240,229,.62)} }
+@media (prefers-reduced-motion:reduce){ .ext-lb-track{transition:none} }
+@media (max-height:560px){ .ext-lb-box{max-width:min(100%,calc((100vh - 116px) * 16 / 9))} }
 .sh-points{margin:12px 18px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .sh-points h3{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--gold-2)}
 .sh-points p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--ink)}
@@ -1443,12 +1420,25 @@ main > section[id]{scroll-margin-top:108px}
 <!-- ============ 건물 외부 사진 크게 보기 ============ -->
 <div class="ext-lightbox" id="ext-lightbox" hidden>
   <div class="ext-lb-scrim" id="ext-lb-scrim"></div>
-  <figure class="ext-lb-box" role="dialog" aria-modal="true" aria-label="건물 외부 사진 크게 보기">
-    <button class="ext-lb-close" type="button" id="ext-lb-close" aria-label="사진 닫기">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div id="ext-lb-img" class="ext-lb-img" role="img" aria-label="건물 외부 사진"></div>
-    <figcaption id="ext-lb-cap"></figcaption>
+  <figure class="ext-lb-box" role="dialog" aria-modal="true" aria-label="매물 사진 크게 보기">
+    <div class="ext-lb-stage" id="ext-lb-stage">
+      <div class="ext-lb-track" id="ext-lb-track"></div>
+      <button class="ext-lb-close" type="button" id="ext-lb-close" aria-label="사진 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ext-lb-nav prev" type="button" id="ext-lb-prev" aria-label="이전 사진">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="ext-lb-nav next" type="button" id="ext-lb-next" aria-label="다음 사진">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="ext-lb-info">
+      <span class="ext-lb-label" id="ext-lb-label"></span>
+      <span class="ext-lb-count" id="ext-lb-count"></span>
+    </div>
+    <figcaption class="ext-lb-cap" id="ext-lb-cap"></figcaption>
+    <div class="ext-lb-dots" id="ext-lb-dots" role="group" aria-label="사진 위치"></div>
   </figure>
 </div>
 
@@ -1634,6 +1624,52 @@ main > section[id]{scroll-margin-top:108px}
     var nm = it.name || '매물';
     if (r.lab === '위치 위성사진') return nm + ' 위치 위성사진(빨간 원이 매물 위치)';
     return nm + ' 건물 ' + r.lab + ' 사진';
+  }
+  function extLabel(slot) {
+    if (slot === 'front') return '건물 외부 전면';
+    if (slot === 'side') return '건물 외부 측면';
+    return '위성 위치';
+  }
+  function extTag(slot) {
+    if (slot === 'front') return '전면 로드뷰';
+    if (slot === 'side') return '측면 로드뷰';
+    return '위치 위성';
+  }
+  function extAlt(it, slot) {
+    var nm = it.name || '매물';
+    if (slot === 'sat') return nm + ' 위치 위성사진(빨간 원이 매물 위치)';
+    return nm + ' 건물 외부 ' + (slot === 'front' ? '전면' : '측면') + ' 로드뷰 사진';
+  }
+  /* 해당 매물의 전체 사진 앨범: 실사진 → 건물 외부 전면 → 측면 → 위성 위치 */
+  function albumFor(it) {
+    var out = [];
+    var pl = photoList(it);
+    var pn = pl.length;
+    pl.forEach(function (src, k) {
+      out.push({
+        kind: 'real', src: src,
+        editSlot: k === 0 ? 'rep' : 'g' + (k + 1),
+        label: '실사진 ' + (k + 1) + '/' + pn,
+        alt: (it.name || '매물') + ' 실사진 ' + (k + 1) + ' / ' + pn,
+        cap: (it.name || '매물') + ' · 실사진 ' + (k + 1) + ' / ' + pn
+      });
+    });
+    var ex = extSrc(it);
+    ['front', 'side', 'sat'].forEach(function (slot) {
+      if (!ex[slot]) return;
+      var from = slot === 'sat'
+        ? ((it.ext && it.ext.vg) ? '구글 위성지도' : '네이버 위성지도') + ' · 빨간 원이 매물 위치'
+        : '카카오맵 로드뷰';
+      out.push({
+        kind: 'ext', slot: slot, src: ex[slot],
+        editSlot: slot,
+        label: extLabel(slot),
+        tag: extTag(slot),
+        alt: extAlt(it, slot),
+        cap: (it.name || '매물') + ' · ' + (slot === 'front' ? '건물 외부 전면 로드뷰' : slot === 'side' ? '건물 외부 측면 로드뷰' : '위치 위성사진') + ' (' + from + ')'
+      });
+    });
+    return out;
   }
   function phHTML(it) {
     var kind = it.kind || CAT_LABEL[it.cat] || '매물';
@@ -2384,37 +2420,40 @@ main > section[id]{scroll-margin-top:108px}
     var rp = extRep(it);
     var ep = isEdit();
 
-    if (pl.length) {
-      var pn = pl.length;
+    var album = albumFor(it);
+    var pn = pl.length;
+    var exn = album.length - pn;
+    if (album.length) {
+      var an = album.length;
       h += '<div class="sh-gallery" id="sh-gallery">';
-      h += '<div class="sh-track" id="sh-track" tabindex="0" role="group" aria-label="' + esc(it.name + ' 실사진 ' + pn + '장') + '">';
-      pl.forEach(function (src, k) {
-        var edslot = k === 0 ? 'rep' : 'g' + (k + 1);
-        h += '<figure class="sh-slide"><span class="sh-sprite" role="img" aria-label="' + esc(it.name + ' 실사진 ' + (k + 1) + ' / ' + pn) + '" style="' + srcStyle(src) + '"></span>' +
-          (ep ? editBtn(edslot, k === 0 ? '대표사진 교체' : '사진 교체') : '') + '</figure>';
+      h += '<div class="sh-track" id="sh-track" tabindex="0" role="group" aria-label="' + esc(it.name + ' 사진 ' + an + '장 · 좌우로 넘겨 보기') + '">';
+      album.forEach(function (a, k) {
+        var edLab = a.kind === 'ext'
+          ? (a.slot === 'front' ? '전면 교체' : a.slot === 'side' ? '측면 교체' : '위성 교체')
+          : (a.editSlot === 'rep' ? '대표사진 교체' : '사진 교체');
+        h += '<figure class="sh-slide" data-k="' + k + '" data-kind="' + a.kind + '">' +
+          '<span class="sh-sprite" role="img" aria-label="' + esc(a.alt) + '" style="' + srcStyle(a.src) + '"></span>' +
+          (a.kind === 'ext' ? '<span class="sh-slide-tag">' + esc(a.tag) + '</span>' : '') +
+          (ep ? editBtn(a.editSlot, edLab) : '') + '</figure>';
       });
       h += '</div>';
-      if (pn > 1) {
+      if (an > 1) {
         h += '<button type="button" class="sh-nav prev" id="sh-prev" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
         h += '<button type="button" class="sh-nav next" id="sh-next" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       }
-      h += '<span class="sh-count" id="sh-count">1 / ' + pn + '</span>';
+      h += '<span class="sh-count" id="sh-count">1 / ' + an + '</span>';
       h += '</div>';
-      if (pn > 1) {
-        h += '<div class="sh-thumbs" id="sh-thumbs" role="group" aria-label="실사진 고르기">';
-        pl.forEach(function (src, k) {
-          h += '<button type="button" class="sh-thumb" data-k="' + k + '" aria-current="' + (k === 0 ? 'true' : 'false') + '" aria-label="사진 ' + (k + 1) + ' 보기"><span class="sh-thumb-p" style="' + srcStyle(src) + '"></span></button>';
+      if (an > 1) {
+        h += '<div class="sh-thumbs" id="sh-thumbs" role="group" aria-label="사진 고르기">';
+        album.forEach(function (a, k) {
+          h += '<button type="button" class="sh-thumb" data-k="' + k + '" aria-current="' + (k === 0 ? 'true' : 'false') + '" aria-label="' + esc((a.kind === 'ext' ? a.label : '사진 ' + (k + 1)) + ' 보기') + '"><span class="sh-thumb-p" style="' + srcStyle(a.src) + '"></span></button>';
         });
         h += '</div>';
       }
-      h += '<p class="sh-cap">실사진 ' + pn + '장' + (pn > 1 ? ' · 좌우로 넘겨 보실 수 있습니다' : '') + '</p>';
-    } else if (rp) {
-      h += '<div class="sh-photo sh-photo-ext"><button type="button" class="sh-rep" data-ext-slot="' + rp.slot + '" data-extcap="' + esc(repAlt(it, rp)) + '" aria-label="' + esc(it.name + ' 대표사진 크게 보기') + '"><span class="sh-rep-img" role="img" aria-label="' + esc(repAlt(it, rp)) + '" style="' + srcStyle(rp.src) + '"></span><span class="sh-rep-tag">' + esc(rp.lab) + '</span></button>' +
-        (ep ? editBtn('rep', '대표사진 교체') : '') + '</div>';
-      var rsrc;
-      if (rp.lab === '위치 위성사진') rsrc = (it.ext && it.ext.vg ? '구글 위성지도' : '네이버 위성지도') + '(빨간 원=매물 위치)';
-      else rsrc = '카카오맵 로드뷰';
-      h += '<p class="sh-cap">대표사진 · ' + esc(rsrc) + ' · 누르면 크게 볼 수 있습니다</p>';
+      var capParts = [];
+      if (pn) capParts.push('실사진 ' + pn + '장');
+      if (exn) capParts.push('건물 외부·위치 사진 ' + exn + '장');
+      h += '<p class="sh-cap">' + esc(capParts.join(' · ')) + (an > 1 ? ' · 좌우로 넘겨 보실 수 있습니다' : '') + ' · 사진을 누르면 크게 보기</p>';
     } else {
       h += '<div class="sh-photo sh-ph"><div class="ph-in ph-in-lg">' + phHTML(it) + '</div>' + (ep ? editBtn('rep', '대표사진 넣기') : '') + '</div>';
       h += '<p class="sh-cap">실사진·위치 사진 준비 중 · 사진은 문의 시 안내해 드립니다</p>';
@@ -2450,14 +2489,15 @@ main > section[id]{scroll-margin-top:108px}
   function setupGallery(it) {
     var track = document.getElementById('sh-track');
     if (!track) return;
-    var pl = photoList(it);
-    if (!pl.length) return;
+    var slides = track.querySelectorAll('.sh-slide');
+    var n = slides.length;
+    if (!n) return;
     var thumbs = sheetBody.querySelectorAll('.sh-thumb');
     var count = document.getElementById('sh-count');
     var prev = document.getElementById('sh-prev');
     var next = document.getElementById('sh-next');
-    var n = pl.length;
     var cur = 0;
+    var suppressClick = false;
     function mark(k) {
       if (count) count.textContent = (k + 1) + ' / ' + n;
       for (var i = 0; i < thumbs.length; i++) {
@@ -2483,6 +2523,7 @@ main > section[id]{scroll-margin-top:108px}
     track.addEventListener('scroll', function () {
       clearTimeout(t);
       t = setTimeout(function () {
+        if (track.classList.contains('is-dragging')) return;
         var w = track.clientWidth || 1;
         var k = Math.round(track.scrollLeft / w);
         if (k < 0) k = 0;
@@ -2494,32 +2535,182 @@ main > section[id]{scroll-margin-top:108px}
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     });
+    /* 사진 탭 → 전체화면 앨범(라이트박스) 열기 */
+    track.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.ph-edit-btn')) return;
+      if (suppressClick) { suppressClick = false; e.preventDefault(); return; }
+      var s = e.target.closest ? e.target.closest('.sh-slide') : null;
+      if (!s) return;
+      var k = parseInt(s.getAttribute('data-k'), 10) || 0;
+      openLightbox(albumFor(it), k);
+    });
+    /* PC에서도 마우스로 잡고 밀어 넘기기 (터치는 기본 스크롤 스냅이 처리) */
+    var mDown = false, mDrag = false, mX = 0, mLeft = 0;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target.closest && e.target.closest('.ph-edit-btn')) return;
+      mDown = true; mDrag = false; mX = e.clientX; mLeft = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!mDown || e.pointerType !== 'mouse') return;
+      var dx = e.clientX - mX;
+      if (!mDrag && Math.abs(dx) > 8) {
+        mDrag = true;
+        try { track.setPointerCapture(e.pointerId); } catch (err) {}
+        track.classList.add('is-dragging');
+        track.style.scrollSnapType = 'none';
+      }
+      if (mDrag) { e.preventDefault(); track.scrollLeft = mLeft - dx; }
+    });
+    function endDrag(e) {
+      if (!mDown) return;
+      mDown = false;
+      if (!mDrag) return;
+      mDrag = false;
+      clearTimeout(t);
+      track.classList.remove('is-dragging');
+      track.style.scrollSnapType = '';
+      var w = track.clientWidth || 1;
+      var dx = e.clientX - mX;
+      var k = Math.round(track.scrollLeft / w);
+      if (Math.abs(dx) > w * 0.16 && k === cur) k = cur + (dx < 0 ? 1 : -1);
+      go(k);
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 350);
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
     mark(0);
   }
 
-  /* ---------- 건물 외부 사진 크게 보기 ---------- */
+  /* ---------- 사진 탭 → 전체화면 앨범(라이트박스) ---------- */
   var extLb = document.getElementById('ext-lightbox');
-  var extLbImg = document.getElementById('ext-lb-img');
+  var extLbStage = document.getElementById('ext-lb-stage');
+  var extLbTrack = document.getElementById('ext-lb-track');
+  var extLbLabel = document.getElementById('ext-lb-label');
+  var extLbCount = document.getElementById('ext-lb-count');
   var extLbCap = document.getElementById('ext-lb-cap');
+  var extLbDots = document.getElementById('ext-lb-dots');
   var extLbClose = document.getElementById('ext-lb-close');
   var extLbScrim = document.getElementById('ext-lb-scrim');
+  var extLbPrev = document.getElementById('ext-lb-prev');
+  var extLbNext = document.getElementById('ext-lb-next');
   var extLbReturn = null;
-  function openExtSrc(src, cap) {
-    if (!extLb || !extLbImg || !src) return;
-    extLbReturn = document.activeElement;
-    if (src.sprite) {
-      extLbImg.style.backgroundImage = 'url(photos/ext-' + src.sprite[0] + '.webp)';
-      extLbImg.style.backgroundSize = '1000% 600%';
-      extLbImg.style.backgroundPosition = ((src.sprite[1] / 9) * 100).toFixed(4) + '% ' + ((src.sprite[2] / 5) * 100).toFixed(4) + '%';
-    } else {
-      extLbImg.style.backgroundImage = 'url("' + String(src.url).replace(/"/g, '%22') + '")';
-      extLbImg.style.backgroundSize = 'cover';
-      extLbImg.style.backgroundPosition = 'center';
+  var lbState = { album: [], idx: 0, pos: 0, n: 0, loop: false, moving: false, moveTimer: null, suppressClick: false };
+  var lbDrag = null;
+
+  function lbIdxForPos(p) {
+    if (!lbState.loop) return p;
+    var n = lbState.n;
+    return ((p - 1) % n + n) % n;
+  }
+  function lbSetTransform(offsetPx, animate) {
+    if (!extLbTrack) return;
+    extLbTrack.style.transition = animate ? '' : 'none';
+    extLbTrack.style.transform = 'translate3d(calc(' + (-lbState.pos * 100) + '% + ' + (offsetPx || 0).toFixed(1) + 'px),0,0)';
+  }
+  function lbUpdateInfo() {
+    var a = lbState.album[lbState.idx];
+    if (!a) return;
+    if (extLbLabel) extLbLabel.textContent = a.label || '';
+    if (extLbCount) extLbCount.textContent = (lbState.idx + 1) + ' / ' + lbState.n;
+    if (extLbCap) extLbCap.textContent = a.cap || '';
+    if (extLbDots) {
+      var ds = extLbDots.querySelectorAll('.ext-lb-dot');
+      for (var i = 0; i < ds.length; i++) ds[i].setAttribute('aria-current', i === lbState.idx ? 'true' : 'false');
     }
-    extLbImg.setAttribute('aria-label', cap || '건물 외부 사진');
-    if (extLbCap) extLbCap.textContent = cap || '';
+  }
+  function lbSnap() {
+    if (!extLbTrack) return;
+    extLbTrack.style.transition = 'none';
+    lbSetTransform(0, false);
+    void extLbTrack.offsetWidth;
+    extLbTrack.style.transition = '';
+  }
+  function lbFinishMove() {
+    if (!lbState.moving) return;
+    lbState.moving = false;
+    clearTimeout(lbState.moveTimer);
+    if (lbState.loop) {
+      if (lbState.pos === 0) lbState.pos = lbState.n;
+      else if (lbState.pos === lbState.n + 1) lbState.pos = 1;
+    }
+    lbState.idx = lbIdxForPos(lbState.pos);
+    lbUpdateInfo();
+    lbSnap();
+  }
+  function lbMoveTo(pos) {
+    lbState.pos = pos;
+    lbState.idx = lbIdxForPos(pos);
+    lbUpdateInfo();
+    lbSetTransform(0, true);
+    lbState.moving = true;
+    clearTimeout(lbState.moveTimer);
+    lbState.moveTimer = setTimeout(lbFinishMove, 320);
+  }
+  function lbGo(dir) {
+    if (!extLb || extLb.hidden || lbState.n < 2) return;
+    if (lbState.moving) lbFinishMove();
+    var p = lbState.pos + dir;
+    if (lbState.loop) {
+      if (p < 0) p = lbState.n;
+      if (p > lbState.n + 1) p = 1;
+    } else {
+      p = Math.max(0, Math.min(lbState.n - 1, p));
+    }
+    if (p !== lbState.pos) lbMoveTo(p);
+  }
+  function lbGoTo(k) {
+    if (lbState.n < 1) return;
+    if (lbState.moving) lbFinishMove();
+    k = Math.max(0, Math.min(lbState.n - 1, k));
+    var p;
+    if (lbState.loop) {
+      if (k === 0 && lbState.idx === lbState.n - 1) p = lbState.n + 1;
+      else if (k === lbState.n - 1 && lbState.idx === 0) p = 0;
+      else p = k + 1;
+    } else p = k;
+    if (p !== lbState.pos) lbMoveTo(p);
+  }
+  function openLightbox(album, index) {
+    if (!extLb || !extLbTrack || !album || !album.length) return;
+    if (extLb.hidden) extLbReturn = document.activeElement;
+    lbState.album = album;
+    lbState.n = album.length;
+    lbState.loop = album.length > 1;
+    lbState.idx = Math.max(0, Math.min(album.length - 1, index || 0));
+    lbState.moving = false;
+    clearTimeout(lbState.moveTimer);
+    lbState.pos = lbState.loop ? lbState.idx + 1 : lbState.idx;
+    var list = [];
+    if (lbState.loop) list.push(album[album.length - 1]);
+    for (var i = 0; i < album.length; i++) list.push(album[i]);
+    if (lbState.loop) list.push(album[0]);
+    var h = '';
+    list.forEach(function (a, p) {
+      h += '<div class="ext-lb-slide" data-p="' + p + '"><span class="ext-lb-img" role="img" aria-label="' + esc(a.alt || a.label || '사진') + '" style="' + srcStyle(a.src) + '"></span></div>';
+    });
+    extLbTrack.innerHTML = h;
+    if (extLbDots) {
+      var dh = '';
+      for (var k = 0; k < album.length; k++) {
+        dh += '<button type="button" class="ext-lb-dot" data-k="' + k + '" aria-current="false" aria-label="' + esc((k + 1) + '번째 사진 · ' + (album[k].label || '')) + '"></button>';
+      }
+      extLbDots.innerHTML = dh;
+      extLbDots.hidden = album.length < 2;
+    }
+    if (extLbPrev) extLbPrev.hidden = album.length < 2;
+    if (extLbNext) extLbNext.hidden = album.length < 2;
+    lbDrag = null;
+    lbState.suppressClick = false;
     extLb.hidden = false;
-    if (extLbClose) { try { extLbClose.focus(); } catch (e) {} }
+    lbSnap();
+    lbUpdateInfo();
+    try { extLbClose.focus(); } catch (e) {}
+  }
+  function openExtSrc(src, cap) {
+    if (!src) return;
+    openLightbox([{ kind: 'ext', src: src, label: cap || '사진', alt: cap || '건물 외부 사진', cap: cap || '' }], 0);
   }
   function openExt(sheet, col, row, cap) {
     if (sheet === null || sheet === undefined || sheet === '') return;
@@ -2528,12 +2719,76 @@ main > section[id]{scroll-margin-top:108px}
   function closeExt() {
     if (!extLb || extLb.hidden) return;
     extLb.hidden = true;
-    if (extLbImg) { extLbImg.style.backgroundImage = ''; extLbImg.style.backgroundSize = ''; extLbImg.style.backgroundPosition = ''; }
+    lbState.moving = false;
+    clearTimeout(lbState.moveTimer);
+    lbDrag = null;
+    if (extLbTrack) { extLbTrack.innerHTML = ''; extLbTrack.style.transform = ''; extLbTrack.style.transition = ''; }
+    if (extLbStage) extLbStage.classList.remove('is-dragging');
     if (extLbReturn && extLbReturn.focus) { try { extLbReturn.focus(); } catch (e) {} }
     extLbReturn = null;
   }
   if (extLbClose) extLbClose.addEventListener('click', closeExt);
   if (extLbScrim) extLbScrim.addEventListener('click', closeExt);
+  if (extLbPrev) extLbPrev.addEventListener('click', function (e) { e.stopPropagation(); lbGo(-1); });
+  if (extLbNext) extLbNext.addEventListener('click', function (e) { e.stopPropagation(); lbGo(1); });
+  if (extLbDots) extLbDots.addEventListener('click', function (e) {
+    var d = e.target.closest ? e.target.closest('.ext-lb-dot') : null;
+    if (!d) return;
+    lbGoTo(parseInt(d.getAttribute('data-k'), 10) || 0);
+  });
+  /* 손가락 터치·마우스 드래그로 사진 밀어 넘기기 (가로 밀기만 잡고 세로 스크롤과 충돌 방지) */
+  if (extLbStage) {
+    extLbStage.addEventListener('pointerdown', function (e) {
+      if (lbState.n < 2) return;
+      if (e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (lbState.moving) lbFinishMove();
+      lbDrag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, t0: performance.now(), lock: null, pointerType: e.pointerType };
+      try { extLbStage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    extLbStage.addEventListener('pointermove', function (e) {
+      if (!lbDrag || e.pointerId !== lbDrag.id) return;
+      var dx = e.clientX - lbDrag.x0, dy = e.clientY - lbDrag.y0;
+      if (lbDrag.lock === null) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) { lbDrag = null; return; }
+        lbDrag.lock = 'x';
+        extLbStage.classList.add('is-dragging');
+      }
+      if (e.cancelable) e.preventDefault();
+      lbDrag.dx = dx;
+      lbSetTransform(dx, false);
+    });
+    function lbEndDrag(e) {
+      if (!lbDrag || (e && e.pointerId !== undefined && e.pointerId !== lbDrag.id)) return;
+      var d = lbDrag;
+      lbDrag = null;
+      if (d.lock !== 'x') return;
+      extLbStage.classList.remove('is-dragging');
+      var dx = d.dx, dt = Math.max(1, performance.now() - d.t0);
+      var w = extLbStage.clientWidth || 1;
+      var threshold = Math.min(70, w * 0.16);
+      var v = Math.abs(dx) / dt;
+      var dir = 0;
+      if (dx < -threshold || (dx < -18 && v > 0.5)) dir = 1;
+      else if (dx > threshold || (dx > 18 && v > 0.5)) dir = -1;
+      if (dir === 1) lbState.pos += 1;
+      else if (dir === -1) lbState.pos -= 1;
+      if (lbState.loop) {
+        if (lbState.pos < 0) lbState.pos = 0;
+        if (lbState.pos > lbState.n + 1) lbState.pos = lbState.n + 1;
+      } else {
+        lbState.pos = Math.max(0, Math.min(lbState.n - 1, lbState.pos));
+      }
+      if (dir) lbMoveTo(lbState.pos);
+      else { lbUpdateInfo(); lbSetTransform(0, true); }
+      lbState.suppressClick = true;
+      setTimeout(function () { lbState.suppressClick = false; }, 120);
+    }
+    extLbStage.addEventListener('pointerup', lbEndDrag);
+    extLbStage.addEventListener('pointercancel', lbEndDrag);
+    extLbStage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
 
   function openSheet(i) {
     var it = items[i];
@@ -2645,8 +2900,15 @@ main > section[id]{scroll-margin-top:108px}
     if (ex) {
       var sl = ex.getAttribute('data-ext-slot');
       if (sl && currentItem) {
-        var xs = extSrc(currentItem);
-        openExtSrc(sl === 'front' ? xs.front : sl === 'side' ? xs.side : sl === 'sat' ? xs.sat : null, ex.getAttribute('data-extcap'));
+        var alb = albumFor(currentItem);
+        var at = -1;
+        for (var ai = 0; ai < alb.length; ai++) { if (alb[ai].kind === 'ext' && alb[ai].slot === sl) { at = ai; break; } }
+        if (at >= 0) openLightbox(alb, at);
+        else {
+          var xs = extSrc(currentItem);
+          var srcOne = xs[sl];
+          if (srcOne) openLightbox([{ kind: 'ext', slot: sl, src: srcOne, label: extLabel(sl), alt: extAlt(currentItem, sl), cap: extAlt(currentItem, sl) }], 0);
+        }
       } else {
         openExt(ex.getAttribute('data-ext-sheet'), ex.getAttribute('data-ext-col'), ex.getAttribute('data-ext-row'), ex.getAttribute('data-extcap'));
       }
@@ -2657,6 +2919,18 @@ main > section[id]{scroll-margin-top:108px}
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { if (editModal && !editModal.hidden) { closeEditModal(); return; } if (extLb && !extLb.hidden) { closeExt(); return; } closeSheet(); return; }
+    if (extLb && !extLb.hidden) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lbGo(-1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); lbGo(1); return; }
+      if (e.key === 'Tab') {
+        var lf = extLb.querySelectorAll('button');
+        if (lf.length) {
+          var firstL = lf[0], lastL = lf[lf.length - 1];
+          if (e.shiftKey && document.activeElement === firstL) { e.preventDefault(); lastL.focus(); return; }
+          if (!e.shiftKey && document.activeElement === lastL) { e.preventDefault(); firstL.focus(); return; }
+        }
+      }
+    }
     if (e.key !== 'Tab' || sheetWrap.hidden) return;
     var f = document.getElementById('sheet').querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
     if (!f.length) return;
