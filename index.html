@@ -640,6 +640,36 @@ main > section[id]{scroll-margin-top:108px}
 .sh-note{margin:14px 18px 0;padding-top:12px;border-top:1px solid var(--line)}
 .sh-note h3{font-size:11.5px;font-weight:700;color:var(--gold-2);letter-spacing:.02em}
 .sh-note p{margin-top:5px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+/* ---------- 매물분석표 ---------- */
+.sh-analysis{margin:16px 18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sh-an-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--navy);color:var(--on-navy)}
+.sh-an-head h3{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.05em;color:var(--on-navy)}
+.sh-an-head h3::before{content:"";display:inline-block;width:4px;height:13px;border-radius:1px;background:var(--navy-accent)}
+.sh-an-head span{font-size:11px;letter-spacing:.03em;color:var(--on-navy-2);white-space:nowrap}
+.sh-an-table{width:100%;border-collapse:collapse}
+.sh-an-table tr{border-top:1px solid var(--line)}
+.sh-an-table tr:first-child{border-top:0}
+.sh-an-table th{width:92px;padding:8px 8px 8px 14px;text-align:left;vertical-align:top;font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+.sh-an-table td{padding:8px 14px 8px 10px;font-size:12.8px;font-weight:600;line-height:1.55;color:var(--ink);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.sh-an-table td strong{font-weight:700}
+.sh-an-table td em{font-style:normal;font-weight:500;font-size:11.5px;color:var(--muted);margin-left:3px}
+.sh-an-table td .ln{display:block}
+.sh-an-table td .sub{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.55;color:var(--muted)}
+.sh-an-table tr.sh-an-office td{font-size:11.8px;font-weight:500;color:var(--ink-2)}
+.sh-an-table tr.sh-an-office td b{font-weight:700;color:var(--ink)}
+.sh-points{margin:12px 18px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.sh-points h3{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--gold-2)}
+.sh-points p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--ink)}
+.sh-points ul{margin:9px 0 0;padding:0;list-style:none}
+.sh-points li{position:relative;padding-left:11px;font-size:12.3px;line-height:1.62;color:var(--ink-2)}
+.sh-points li + li{margin-top:4px}
+.sh-points li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--gold-3)}
+.sh-copy-fallback{margin:12px 18px 0;padding:11px 13px;border:1px dashed var(--line-2);border-radius:10px;background:var(--surface-2)}
+.sh-copy-fallback p{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.sh-copy-fallback textarea{display:block;width:100%;height:180px;margin-top:8px;padding:9px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;line-height:1.55;resize:vertical}
+.sh-actions .btn-copy{grid-column:1/-1;border-color:var(--gold-3);color:var(--gold-2);font-weight:700}
+.sh-actions .btn-copy.is-done{border-color:var(--gold-2);background:var(--navy);color:var(--on-navy)}
+@media (hover:hover){ .sh-actions .btn-copy:hover{border-color:var(--gold-2);color:var(--gold-2)} .sh-actions .btn-copy.is-done:hover{color:var(--on-navy)} }
 .sh-dis{margin:12px 18px 0;font-size:11.5px;line-height:1.65;color:var(--muted)}
 .sh-actions{
   position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;
@@ -1833,10 +1863,255 @@ main > section[id]{scroll-margin-top:108px}
   var scrim = document.getElementById('scrim');
   var closeBtn = document.getElementById('sh-close');
   var lastFocus = null;
+  var currentItem = null;
+
+  /* ---------- 매물분석표 (블로그 추천매물 양식과 동일 항목) ---------- */
+  var OFFICE = {
+    name: '법무부동산중개주식회사',
+    addr: '경기도 안산시 상록구 원당골1길 20, 1층 1호(수암동)',
+    ceo: '전인선',
+    reg: '41271-2020-00108호',
+    tel: '031-414-8020 / 010-3692-8020',
+    site: 'https://land89495-a11y.github.io/',
+    pen: '땅도사'
+  };
+  var OFFICE_LINE = OFFICE.name + ' · ' + OFFICE.addr + ' · 대표 ' + OFFICE.ceo + ' · 개설등록번호 ' + OFFICE.reg + ' · ' + OFFICE.tel;
+
+  var CITY_OF_DONG = {};
+  (function buildCityMap() {
+    var siheung = ['조남동', '도창동', '산현동', '논곡동', '정왕동', '신천동', '거모동', '죽율동', '하상동', '목감동', '금이동'];
+    REGIONS.forEach(function (r) {
+      if (!r.dongs) return;
+      r.dongs.forEach(function (d) {
+        if (r.id === 'suam' || r.id === 'ansan') CITY_OF_DONG[d] = '안산시';
+        else if (r.id === 'near') {
+          if (siheung.indexOf(d) !== -1) CITY_OF_DONG[d] = '시흥시';
+          else if (/^(포승읍|청북읍)/.test(d)) CITY_OF_DONG[d] = '평택시';
+          else CITY_OF_DONG[d] = '화성시';
+        }
+      });
+    });
+    var other = {
+      '구좌읍 덕천리': '제주시', '소원면 의항리': '태안군', '현남면 원포리': '양양군', '영흥면 내리': '옹진군',
+      '예산읍 예산리': '예산군', '덕산면 사동리': '예산군', '신암면 두곡리': '예산군',
+      '대산읍 영탑리': '서산시', '해미면 대곡리': '서산시', '갈산동': '서산시',
+      '신창면 읍내리': '아산시', '영인면 성내리': '아산시', '오송읍 만수리': '청주시',
+      '점동면 덕평리': '여주시', '적성면 상리': '파주시',
+      '방림면 운교리': '평창군', '방림면 방림리': '평창군', '두촌면 천현리': '홍천군',
+      '주안동': '인천 미추홀구', '만수동': '인천 남동구', '옥련동': '인천 연수구', '산곡동': '인천 부평구',
+      '당수동': '수원시', '용이동': '평택시'
+    };
+    Object.keys(other).forEach(function (k) { CITY_OF_DONG[k] = other[k]; });
+  })();
+
+  function addrText(it) {
+    var c = CITY_OF_DONG[it.dong];
+    return c ? c + ' ' + it.dong : it.dong;
+  }
+  function regionTag(it) {
+    var c = CITY_OF_DONG[it.dong] || '';
+    if (c === '안산시') return '경기/안산 ' + it.dong;
+    if (c === '시흥시') return '경기/시흥 ' + it.dong;
+    if (c === '화성시') return '경기/화성 ' + it.dong;
+    if (c === '평택시') return '경기/평택 ' + it.dong;
+    if (c === '수원시' || c === '여주시' || c === '파주시') return '경기/' + c.replace('시', '') + ' ' + it.dong;
+    if (c) return c + ' ' + it.dong;
+    return it.dong;
+  }
+  function priceText(it) {
+    var p = String(it.price || '').trim();
+    if (it.deal === '월세' && p.indexOf('/') !== -1) {
+      var a = p.split('/');
+      return '월세 · 보증금 ' + a[0].trim() + ' 원 / 월세 ' + a[1].trim() + ' 원';
+    }
+    return it.deal + ' · ' + p + ' 원';
+  }
+  function pyeongText(num) {
+    var pv = num / PYEONG;
+    if (pv >= 100) return comma(Math.round(pv)) + '평';
+    return (Math.round(pv * 100) / 100).toFixed(2).replace(/0+$/, '').replace(/\.$/, '') + '평';
+  }
+  function areaInfo(it) {
+    var sup = null, ex = null, raw = null;
+    String(it.area || '').split('·').forEach(function (seg) {
+      var m = seg.trim().match(/^(공급|전용)?\s*([\d,.]+)\s*㎡$/);
+      if (!m) return;
+      var o = { num: parseFloat(m[2].replace(/,/g, '')) };
+      if (m[1] === '공급') sup = o; else if (m[1] === '전용') ex = o; else raw = o;
+    });
+    var out = { main: ex ? ex.num : (sup ? sup.num : (raw ? raw.num : 0)), text: '', html: '', ratio: null };
+    if (sup && ex) {
+      var ratio = sup.num > 0 ? ex.num / sup.num * 100 : 0;
+      var rTxt = '';
+      if (ratio > 0 && ratio <= 100.5) {
+        out.ratio = ratio;
+        rTxt = '전용률 약 ' + ratio.toFixed(1) + '%';
+      }
+      out.text = '공급 ' + comma(sup.num) + '㎡(약 ' + pyeongText(sup.num) + ') / 전용 ' + comma(ex.num) + '㎡(약 ' + pyeongText(ex.num) + ')' + (rTxt ? ' · ' + rTxt : '');
+      out.html = '공급 <strong>' + comma(sup.num) + '㎡</strong><em>약 ' + pyeongText(sup.num) + '</em>'
+        + '<span class="ln">전용 <strong>' + comma(ex.num) + '㎡</strong><em>약 ' + pyeongText(ex.num) + '</em></span>'
+        + (rTxt ? '<span class="sub">' + rTxt + '</span>' : '');
+    } else if (ex) {
+      out.text = '전용 ' + comma(ex.num) + '㎡(약 ' + pyeongText(ex.num) + ') · 공급 면적 미기재';
+      out.html = '전용 <strong>' + comma(ex.num) + '㎡</strong><em>약 ' + pyeongText(ex.num) + '</em><span class="sub">공급 면적 미기재</span>';
+    } else if (sup) {
+      out.text = '공급 ' + comma(sup.num) + '㎡(약 ' + pyeongText(sup.num) + ') · 전용 면적 미기재';
+      out.html = '공급 <strong>' + comma(sup.num) + '㎡</strong><em>약 ' + pyeongText(sup.num) + '</em><span class="sub">전용 면적 미기재</span>';
+    } else if (raw) {
+      out.text = comma(raw.num) + '㎡(약 ' + pyeongText(raw.num) + ')';
+      out.html = '<strong>' + comma(raw.num) + '㎡</strong><em>약 ' + pyeongText(raw.num) + '</em>';
+    } else {
+      out.text = '미기재(문의 시 안내)';
+      out.html = '미기재(문의 시 안내)';
+    }
+    return out;
+  }
+  function floorText(it) {
+    if (!String(it.floor || '').trim()) return it.cat === 'land' ? '— (토지)' : '미기재(문의 시 안내)';
+    var f = floorInfo(it.floor);
+    var line = f.line;
+    if (line.indexOf('/') !== -1) line = '해당층 ' + line;
+    return line + (f.pos ? ' · ' + f.pos : '');
+  }
+  function floorShort(it) {
+    if (!String(it.floor || '').trim()) return '';
+    var core = String(it.floor).split('·')[0].trim();
+    if (/건물/.test(core)) return core;
+    return core.split('/')[0].trim();
+  }
+  function moveInText(it) {
+    var n = String(it.note || '');
+    if (it.cat === 'land') return '계약 일정에 맞춰 협의';
+    var m;
+    if ((m = n.match(/즉시\s*입주\s*가?능?|바로\s*입주\s*가?능?|입주\s*빠름|입주\s*빨리|조기\s*입주\s*가?능|속히\s*입주\s*가?능/)))
+      return '즉시 입주 가능(등록 정보 기준 · 현장 확인 시 안내)';
+    if ((m = n.match(/(\d{1,2}\s*월\s*\d{1,2}\s*일)\s*(부터|이후)?\s*입주\s*가능/))) {
+      var d1 = m[1].replace(/\s+/g, ' ');
+      return d1 + (m[2] ? m[2] : '') + ' 입주 가능(등록 정보 기준)';
+    }
+    if ((m = n.match(/(\d{1,2}\/\d{1,2})\s*입주\s*가능/)))
+      return m[1] + ' 입주 가능(등록 정보 기준)';
+    if ((m = n.match(/(\d{2,4}\.\d{1,2}\/\d{1,2})\s*이후\s*입주/)))
+      return m[1] + ' 이후 입주(등록 정보 기준)';
+    if (/공실/.test(n)) return '공실(등록 정보 기준 · 즉시 입주 협의 가능)';
+    if ((m = n.match(/만기\s*\d{1,2}\s*월\s*[말중]|\d{2,4}\s*[.\/]\s*\d{1,2}(?:\s*[.\/]\s*\d{1,2})?\s*만기|\d{1,2}\s*월\s*\d{1,2}\s*일\s*만기|만기\s*~?\s*\d{2,4}(?:\.\d{1,2})?(?:\.\d{1,2})?/)))
+      return '기존 임차인 만기 후 입주 협의(' + m[0].replace(/\s+/g, ' ') + ')';
+    return '협의(계약 일정에 맞춰 조율)';
+  }
+  function feeText(it) {
+    if (/관리비\s*포함/.test(String(it.note || ''))) return '관리비 월세 포함(등록 정보 기준)';
+    return '현장 확인 및 문의 시 안내';
+  }
+  function parkingText(it) {
+    var n = String(it.note || '');
+    var m;
+    if ((m = n.match(/(전용\s*)?주차(?:장)?\s*(\d+)\s*대?/)))
+      return (m[1] ? '전용주차 ' : '주차 ') + m[2] + '대(등록 정보 기준)';
+    if ((m = n.match(/주차장\s*(확보|완비)/))) return '주차장 ' + m[1] + '(등록 정보 기준)';
+    if (/주차\s*양호/.test(n)) return '주차 양호(등록 정보 기준)';
+    if (/지하\s*주차장/.test(n)) return '지하주차장(등록 정보 기준)';
+    return '현장 확인 및 문의 시 안내';
+  }
+  function dirText(it) {
+    var m = String(it.note || '').match(/(남동향|남서향|동남향|동북향|북동향|서남향|북서향|서북향|남향|북향|동향|서향)/);
+    return m ? m[1] + '(등록 정보 기준)' : '현장 확인 및 문의 시 안내';
+  }
+  function analysisRows(it) {
+    var area = areaInfo(it);
+    var rows = [];
+    rows.push({ k: '소재지', text: addrText(it), html: esc(addrText(it)) });
+    rows.push({ k: '거래형태·가격', text: priceText(it), html: esc(priceText(it)) });
+    var kind = it.kind || CAT_LABEL[it.cat] || '—';
+    rows.push({ k: '건축물 용도', text: kind, html: esc(kind) });
+    rows.push({ k: '면적', text: area.text, html: area.html });
+    var fl = floorText(it);
+    rows.push({ k: '층수', text: fl, html: esc(fl) });
+    var rb = it.rooms ? it.rooms : (it.cat === 'land' ? '— (토지)' : '미기재(문의 시 안내)');
+    rows.push({ k: '방·욕실', text: rb, html: esc(rb) });
+    rows.push({ k: '등록일', text: fmtDate(it.reg), html: esc(fmtDate(it.reg)) });
+    var mi = moveInText(it);
+    rows.push({ k: '입주가능일', text: mi, html: esc(mi) });
+    var fe = feeText(it);
+    rows.push({ k: '관리비', text: fe, html: esc(fe) });
+    var pk = parkingText(it);
+    rows.push({ k: '주차', text: pk, html: esc(pk) });
+    var dr = dirText(it);
+    rows.push({ k: '방향', text: dr, html: esc(dr) });
+    if (it.owner) rows.push({ k: '집주인', text: it.owner, html: esc(it.owner), homeOnly: true });
+    rows.push({ k: '중개사무소', text: OFFICE_LINE, html: '<b>' + esc(OFFICE.name) + '</b><span class="sub">' + esc(OFFICE.addr) + ' · 대표 ' + esc(OFFICE.ceo) + '</span><span class="sub">개설등록번호 ' + esc(OFFICE.reg) + ' · ' + esc(OFFICE.tel) + '</span>', office: true });
+    return rows;
+  }
+  function analysisHTML(it) {
+    var rows = analysisRows(it);
+    var h = '<section class="sh-analysis" aria-label="매물분석표">';
+    h += '<div class="sh-an-head"><h3>매물분석표</h3><span>매물 개요</span></div>';
+    h += '<table class="sh-an-table"><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr' + (r.office ? ' class="sh-an-office"' : '') + '><th scope="row">' + esc(r.k) + '</th><td>' + r.html + '</td></tr>';
+    });
+    h += '</tbody></table></section>';
+    return h;
+  }
+  function pointsHTML(it) {
+    var h = '<div class="sh-points"><h3>특징·권리·상담 포인트</h3>';
+    h += it.note ? '<p>' + esc(it.note) + '</p>' : '<p>등록된 추가 특징 정보가 없습니다. 자세한 내용은 전화로 문의해 주세요.</p>';
+    h += '<ul>';
+    h += '<li>계약 전 등기부등본·건축물대장·토지이용계획확인원을 대조하고 현장 확인을 함께 진행합니다.</li>';
+    h += '<li>권리관계는 상담 시 등기사항전부증명서(등기부등본)로 확인해 드립니다.</li>';
+    h += '<li>확인되지 않은 호별 세부 사항(관리비·주차·방향 등)은 단정하지 않고 문의 시 안내해 드립니다.</li>';
+    h += '<li>공동중개 환영합니다.</li>';
+    h += '</ul></div>';
+    return h;
+  }
+  function blogTitle(it) {
+    var a = areaInfo(it);
+    var t = '[' + regionTag(it) + '] ' + it.name + ' ' + comma(a.main) + '㎡';
+    var fs = floorShort(it);
+    if (fs) t += ' ' + fs;
+    t += ' ' + it.deal + ' ' + String(it.price || '').replace(/\s*\/\s*/g, '/');
+    if (it.rooms) t += ' (' + it.rooms + ')';
+    return t;
+  }
+  function blogText(it) {
+    var rows = analysisRows(it);
+    var L = [];
+    L.push('[제목]');
+    L.push(blogTitle(it));
+    L.push('');
+    L.push('[본문]');
+    L.push('안녕하세요. 법무부동산중개주식회사입니다.');
+    L.push(addrText(it) + ' ' + (it.kind || CAT_LABEL[it.cat] || '') + ' ' + it.deal + ' 매물을 소개합니다. 아래 매물분석표에서 면적·평형·층수 등 핵심 정보를 한눈에 확인하세요.');
+    L.push('');
+    L.push('■ 매물분석표 (매물 개요)');
+    rows.forEach(function (r) { if (!r.homeOnly) L.push('• ' + r.k + ': ' + r.text); });
+    L.push('');
+    L.push('■ 매물 특징');
+    if (it.note) L.push('• ' + it.note);
+    L.push('• 권리관계: 계약 전 등기부등본·건축물대장·토지이용계획확인원을 대조하고 현장 확인을 함께 진행합니다');
+    L.push('• 공동중개 환영합니다!');
+    L.push('');
+    L.push('■ 중개사무소 정보');
+    L.push('• 상호: ' + OFFICE.name);
+    L.push('• 소재지: ' + OFFICE.addr);
+    L.push('• 대표: ' + OFFICE.ceo);
+    L.push('• 개설등록번호: ' + OFFICE.reg);
+    L.push('• 대표번호: ' + OFFICE.tel);
+    L.push('• 홈페이지: ' + OFFICE.site);
+    L.push('• 필명: ' + OFFICE.pen);
+    L.push('');
+    L.push('문의는 위 연락처로 편하게 주세요.');
+    L.push('※ 위 정보는 매물 등록 정보 기준이며, 현장 확인 및 계약 시점에 따라 달라질 수 있습니다. 방향·관리비 등 호별 세부 사항은 확인되지 않은 부분을 단정하지 않고 문의 시 안내해 드립니다.');
+    L.push('');
+    L.push('─────────────────');
+    L.push('🏡 법무부동산중개주식회사 (안산 수암동) · 땅도사');
+    L.push('🌐 ' + items.length + '건 매물·간편 계산기: ' + OFFICE.site);
+    L.push('📞 상담 문의: ' + OFFICE.tel + ' (매일 10:00~22:00)');
+    L.push('📍 경기 안산시 상록구 원당골1길 20, 1층 1호(수암동)');
+    return L.join('\n');
+  }
 
   function sheetHTML(it) {
     var f = floorInfo(it.floor);
-    var areas = areaParts(it.area);
     var h = '';
 
     if (it.photos) {
@@ -1878,29 +2153,16 @@ main > section[id]{scroll-margin-top:108px}
 
     h += '<div class="sh-price"><span class="cap">' + esc(it.cap) + '</span><b>' + money(it.price) + '</b></div>';
 
-    h += '<dl class="sh-kv">';
-    h += '<div><dt>면적</dt><dd>' + (areas.length
-      ? areas.map(function (a) {
-          return (a.k ? '<span class="ln">' + a.k + ' <strong>' + esc(a.v) + '</strong>' + (a.p ? '<em>' + a.p + '</em>' : '') + '</span>'
-                      : esc(a.v) + (a.p ? '<em>' + a.p + '</em>' : ''));
-        }).join('')
-      : '—') + '</dd></div>';
-    h += '<div><dt>층</dt><dd>' + (f.line ? esc(f.line) + (f.pos ? ' · ' + esc(f.pos) : '') : '—') + '</dd></div>';
-    h += '<div><dt>소재지</dt><dd>' + esc(it.dong) + '</dd></div>';
-    h += '<div><dt>등록일</dt><dd>' + fmtDate(it.reg) + '</dd></div>';
-    if (it.rooms) h += '<div><dt>방·욕실</dt><dd>' + esc(it.rooms) + '</dd></div>';
-    if (it.owner) h += '<div><dt>집주인</dt><dd>' + esc(it.owner) + '</dd></div>';
-    h += '</dl>';
-
-    if (it.note) {
-      h += '<div class="sh-note"><h3>주요 특징</h3><p>' + esc(it.note) + '</p></div>';
-    }
+    h += analysisHTML(it);
+    h += pointsHTML(it);
 
     h += '<p class="sh-dis">목록번호 ' + it.no + ' · 금액과 면적은 임대인(매도인) 제공 정보로, 현장 확인 시 달라질 수 있습니다. 매물의 권리관계는 상담 시 등기사항전부증명서로 확인해 드립니다.</p>';
 
+    h += '<div class="sh-copy-fallback" id="sh-copy-fallback" hidden><p>복사가 막힌 화면입니다. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p><textarea id="sh-copy-text" readonly aria-label="블로그용 매물분석표 글"></textarea></div>';
     h += '<div class="sh-actions">';
     h += '<a class="btn btn-navy" href="tel:031-414-8020">전화 문의<span class="num">031-414-8020</span></a>';
     h += '<a class="btn btn-line" href="sms:010-3692-8020">문자 상담<span class="num">010-3692-8020</span></a>';
+    h += '<button class="btn btn-line btn-copy" type="button" id="sh-copy-blog"><span>📋 블로그용 분석표 복사</span></button>';
     h += '</div>';
     return h;
   }
@@ -1956,6 +2218,7 @@ main > section[id]{scroll-margin-top:108px}
   function openSheet(i) {
     var it = items[i];
     if (!it) return;
+    currentItem = it;
     lastFocus = document.activeElement;
     sheetBody.innerHTML = sheetHTML(it);
     setupGallery(it);
@@ -2000,6 +2263,63 @@ main > section[id]{scroll-margin-top:108px}
 
   closeBtn.addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
+
+  /* ---------- 블로그용 매물분석표 복사 ---------- */
+  var copyTimer = null;
+  function copyBlog(it, btn) {
+    if (!it || !btn) return;
+    var text = blogText(it);
+    var lbl = btn.querySelector('span') || btn;
+    var fb = document.getElementById('sh-copy-fallback');
+    var ta = document.getElementById('sh-copy-text');
+    function settle(msg, keep) {
+      lbl.textContent = msg;
+      btn.classList.add('is-done');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        lbl.textContent = '📋 블로그용 분석표 복사';
+        btn.classList.remove('is-done');
+      }, keep || 2400);
+    }
+    function ok() {
+      if (fb) fb.hidden = true;
+      settle('복사됨 ✓ 블로그에 붙여넣으세요');
+    }
+    function fail() {
+      if (fb && ta) {
+        ta.value = text;
+        fb.hidden = false;
+        try { ta.focus(); ta.select(); } catch (e) {}
+        if (fb.scrollIntoView) { try { fb.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      }
+      settle('길게 눌러 복사', 3000);
+    }
+    function legacy() {
+      var okc = false;
+      try {
+        var t = document.createElement('textarea');
+        t.value = text;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.top = '0';
+        t.style.left = '0';
+        t.style.opacity = '0';
+        document.body.appendChild(t);
+        t.focus();
+        t.select();
+        okc = document.execCommand('copy');
+        document.body.removeChild(t);
+      } catch (e) { okc = false; }
+      if (okc) ok(); else fail();
+    }
+    /* 앱 화면에는 clipboard API가 없거나 거부되므로 선택·복사 방식으로 동작하고,
+       복사가 막히면 글을 선택해 둔 채 길게 눌러 복사하도록 안내한다. */
+    legacy();
+  }
+  sheetBody.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('#sh-copy-blog') : null;
+    if (b) copyBlog(currentItem, b);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeSheet(); return; }
     if (e.key !== 'Tab' || sheetWrap.hidden) return;
