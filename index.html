@@ -876,7 +876,7 @@ main > section[id]{scroll-margin-top:108px}
 .smsm-to b{font-family:var(--cond);font-size:22px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
 .smsm-sub{margin-top:7px;font-size:12.5px;line-height:1.62;color:var(--muted);word-break:keep-all}
 .smsm-sub b{color:var(--ink-2);font-weight:600}
-.smsm-body{margin-top:11px;padding:12px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;line-height:1.62;color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto}
+.smsm-body{margin-top:11px;padding:12px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;line-height:1.62;color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;-webkit-user-select:text;user-select:text}
 .smsm-btns{display:grid;gap:8px;margin-top:12px}
 .smsm-btns .btn{min-height:46px;padding:0 14px;font-size:14px}
 .smsm-btns .btn.is-done{background:#1F6B45;color:#FFFFFF;border-color:#1F6B45}
@@ -1646,11 +1646,9 @@ main > section[id]{scroll-margin-top:108px}
           cp._smsT = setTimeout(function () { cp.textContent = '문자 내용 복사'; }, 2400);
         }
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { settle(true); }, function () { settle(execCopyText(txt)); });
-      } else {
-        settle(execCopyText(txt));
-      }
+      /* 앱 화면에는 clipboard API가 없거나 거부되므로 선택·복사 방식으로 동작하고,
+         복사가 막히면 글을 선택해 둔 채 길게 눌러 복사하도록 안내한다. */
+      settle(execCopyText(txt));
     });
     /* 미니앱(또는 공개 사이트가 아닌 화면)에서만 sms: 클릭을 가로채 모달을 띄운다 */
     document.addEventListener('click', function (e) {
