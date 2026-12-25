@@ -578,6 +578,34 @@ main > section[id]{scroll-margin-top:108px}
 @media (hover:hover){ .map-link:hover{border-color:var(--gold-3);color:var(--gold-2)} }
 .map-hint{font-size:11.5px;line-height:1.5;color:var(--muted)}
 
+/* ---------- office: 사무소 외관 · 명함 ---------- */
+.office{margin-top:14px}
+@media (min-width:860px){ .office{margin-top:18px} }
+.office-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:860px){ .office-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center} }
+.office-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.office-btn{position:relative;display:block;width:100%;padding:0;border:0;line-height:0;cursor:zoom-in;overflow:hidden;background:var(--surface-2)}
+.office-btn.is-shot{background:#FAF8F3}
+.office-btn.is-card{background:#0F1E33}
+.office-btn img{display:block;width:100%;height:auto}
+.office-btn .office-zoom{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(15,30,51,.82);color:#F5F0E5;font-size:11px;font-weight:600;line-height:1.55;letter-spacing:.01em;pointer-events:none}
+.office-zoom svg{width:11px;height:11px}
+@media (hover:hover){ .office-btn:hover img{opacity:.95} }
+.office-cap{padding:10px 13px 11px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--ink-2);word-break:keep-all;text-align:center}
+/* ---------- 사무소 외관·명함 크게 보기 ---------- */
+.olb{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:62px 10px 12px}
+.olb[hidden]{display:none}
+.olb-scrim{position:absolute;inset:0;background:rgba(6,12,22,.94)}
+.olb-box{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:min(100%,980px);min-width:0}
+.olb-stage{width:100%;max-height:calc(100vh - 108px);max-height:calc(100dvh - 108px);overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;background:#0E1622;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.85);cursor:zoom-in}
+.olb-stage.is-zoomed{cursor:zoom-out;align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y}
+.olb-stage img{display:block;flex:none;max-width:100%;max-height:calc(100vh - 108px);max-height:calc(100dvh - 108px);width:auto;height:auto}
+.olb-stage.is-zoomed img{max-width:none;max-height:none;width:200%;height:auto}
+.olb-close{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(15,30,51,.9);border:1px solid rgba(245,240,229,.4);color:#F5F0E5}
+.olb-close svg{width:14px;height:14px}
+.olb-cap{margin:0;font-size:13px;line-height:1.5;color:#E7ECF3;text-align:center;padding:0 8px;max-width:100%}
+@media (hover:hover){ .olb-close:hover{background:rgba(15,30,51,1)} }
+
 /* ---------- footer ---------- */
 .foot{background:var(--navy);color:var(--on-navy);padding:clamp(28px,5vw,44px) 0 calc(34px + env(safe-area-inset-bottom))}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:18px}
@@ -1439,6 +1467,25 @@ main > section[id]{scroll-margin-top:108px}
           <p class="map-hint">지도(빨간 핀)가 법무부동산중개주식회사 위치입니다. 지도나 아래 버튼을 누르면 네이버 지도·카카오맵·구글 길찾기로 연결됩니다. 도로명 주소: 경기도 안산시 상록구 원당골1길 20, 1층(수암동) · 지번: 수암동 468-3</p>
         </div>
       </div>
+
+      <div class="office" aria-label="중개사무소 안내">
+        <div class="office-grid">
+          <figure class="office-card">
+            <button class="office-btn is-shot" type="button" data-full="photos/office-storefront.webp" data-cap="법무부동산중개사무소 외관 (원당골1길 20, 버스종점앞)" aria-label="법무부동산중개사무소 외관 크게 보기">
+              <img src="photos/office-storefront.webp" width="1280" height="720" alt="법무부동산중개사무소 외관 — 핑크 간판과 입간판, 매물 게시판이 보이는 사무소 전면 (경기도 안산시 상록구 원당골1길 20, 1층)" loading="lazy" decoding="async">
+              <span class="office-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 10.5a5 5 0 1 1 0 0zM14.5 14.5 20 20M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>크게 보기</span>
+            </button>
+            <figcaption class="office-cap">법무부동산중개사무소 외관 (원당골1길 20, 버스종점앞)</figcaption>
+          </figure>
+          <figure class="office-card">
+            <button class="office-btn is-card" type="button" data-full="photos/office-card.webp" data-cap="공식 명함 · 대표 전인선" aria-label="공식 명함 크게 보기">
+              <img src="photos/office-card.webp" width="1000" height="1000" alt="법무부동산중개사무소 공식 명함 — 대표 공인중개사 전인선, 010-3692-8020, 031-414-8020, 경기도 안산시 상록구 원당골1길 20" loading="lazy" decoding="async">
+              <span class="office-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 10.5a5 5 0 1 1 0 0zM14.5 14.5 20 20M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>크게 보기</span>
+            </button>
+            <figcaption class="office-cap">공식 명함 · 대표 전인선</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1568,6 +1615,18 @@ main > section[id]{scroll-margin-top:108px}
     <figcaption class="ext-lb-cap" id="ext-lb-cap"></figcaption>
     <div class="ext-lb-dots" id="ext-lb-dots" role="group" aria-label="사진 위치"></div>
   </figure>
+</div>
+
+<!-- ============ 사무소 외관 · 명함 크게 보기 ============ -->
+<div class="olb" id="office-lb" hidden>
+  <div class="olb-scrim" id="olb-scrim"></div>
+  <div class="olb-box" role="dialog" aria-modal="true" aria-labelledby="olb-cap">
+    <button class="olb-close" type="button" id="olb-close" aria-label="크게 보기 닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="olb-stage" id="olb-stage"><img id="olb-img" alt=""></div>
+    <p class="olb-cap" id="olb-cap"></p>
+  </div>
 </div>
 
 <script>
@@ -4082,6 +4141,48 @@ main > section[id]{scroll-margin-top:108px}
         if (items[i].no === q) { openSheet(i); break; }
       }
     } catch (e) {}
+  })();
+
+  /* ---------- 사무소 외관 · 명함 크게 보기 ---------- */
+  (function initOfficeLb() {
+    var lb = document.getElementById('office-lb');
+    if (!lb) return;
+    var stage = document.getElementById('olb-stage');
+    var img = document.getElementById('olb-img');
+    var cap = document.getElementById('olb-cap');
+    var closeBtn = document.getElementById('olb-close');
+    var scrim = document.getElementById('olb-scrim');
+    var ret = null;
+    function openLb(btn) {
+      ret = btn || document.activeElement;
+      img.src = btn.getAttribute('data-full') || (btn.querySelector('img') ? btn.querySelector('img').src : '');
+      img.alt = btn.getAttribute('data-cap') || (btn.querySelector('img') ? btn.querySelector('img').alt : '');
+      cap.textContent = btn.getAttribute('data-cap') || '';
+      stage.classList.remove('is-zoomed');
+      stage.scrollTop = 0; stage.scrollLeft = 0;
+      lb.hidden = false;
+      try { closeBtn.focus(); } catch (e) {}
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      img.removeAttribute('src');
+      stage.classList.remove('is-zoomed');
+      if (ret && ret.focus) { try { ret.focus(); } catch (e) {} }
+      ret = null;
+    }
+    var btns = document.querySelectorAll('.office-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { openLb(this); });
+    }
+    closeBtn.addEventListener('click', closeLb);
+    scrim.addEventListener('click', closeLb);
+    stage.addEventListener('click', function (e) {
+      if (e.target === stage || e.target === img) stage.classList.toggle('is-zoomed');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lb.hidden) closeLb();
+    });
   })();
 })();
 </script>
